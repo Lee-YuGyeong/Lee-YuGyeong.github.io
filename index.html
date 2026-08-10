@@ -348,6 +348,8 @@
 			border: none; background: transparent; padding: 0; border-radius: 0;
 		}
 		.drawer-body .panel + .panel { margin-top: 30px; }
+		.drawer-body .panel + .proj-grid { margin-top: 30px; }
+		.drawer-body .shot { border: 1px solid var(--border); border-radius: 10px; }
 		.drawer-body .panel-label {
 			font-size: 16px; margin-bottom: 14px;
 			padding-bottom: 9px; border-bottom: 1px solid var(--border-soft);
@@ -443,6 +445,45 @@
 		.ts-outcome .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; color: var(--faint); }
 		.ts-outcome .big { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--green); }
 		.ts-outcome .note { color: var(--muted); font-size: 13.5px; margin-left: auto; }
+
+		/* ---------- Screenshots ---------- */
+		.shots-note { color: var(--faint); font-size: 12.5px; margin: -8px 0 12px; }
+		.shots {
+			display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 320px);
+			gap: 14px; overflow-x: auto; padding-bottom: 8px;
+		}
+		.shot {
+			margin: 0; border: 1px solid var(--border); border-radius: 10px;
+			background: var(--surface); overflow: hidden; cursor: zoom-in;
+			transition: border-color .15s ease;
+		}
+		.shot:hover { border-color: var(--faint); }
+		.shot-bar {
+			display: flex; gap: 5px; padding: 8px 11px;
+			background: var(--surface2); border-bottom: 1px solid var(--border-soft);
+		}
+		.shot-bar span { width: 9px; height: 9px; border-radius: 50%; }
+		.shot-bar span:nth-child(1) { background: #f85149; }
+		.shot-bar span:nth-child(2) { background: #d29922; }
+		.shot-bar span:nth-child(3) { background: #3fb950; }
+		.shot img { display: block; width: 100%; height: 185px; object-fit: cover; object-position: top; }
+		.shot figcaption {
+			padding: 9px 12px; font-size: 12.5px; color: var(--muted);
+			border-top: 1px solid var(--border-soft); line-height: 1.5;
+		}
+		.lightbox {
+			position: fixed; inset: 0; z-index: 100;
+			background: rgba(0, 0, 0, .84);
+			display: none; align-items: center; justify-content: center;
+			padding: 28px; cursor: zoom-out;
+		}
+		.lightbox.open { display: flex; }
+		.lightbox figure { margin: 0; max-width: min(1240px, 100%); max-height: 100%; }
+		.lightbox img {
+			display: block; max-width: 100%; max-height: calc(100vh - 110px);
+			border-radius: 10px; box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
+		}
+		.lightbox figcaption { color: #a3abb8; font-size: 13.5px; text-align: center; margin-top: 14px; }
 
 		/* ---------- Case Studies ---------- */
 		.case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: stretch; }
@@ -709,6 +750,42 @@
 					<details class="proj-details">
 						<summary>상세 보기</summary>
 						<div class="proj-body">
+							<div class="panel">
+								<div class="panel-label">화면 미리보기</div>
+								<p class="shots-note">* 사내 정보 보호를 위해 데모 데이터·가명 처리된 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<div class="shots">
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-workflow-editor.png" alt="ITSM 워크플로 노드 편집기 화면" loading="lazy">
+										<figcaption>워크플로 편집기 — 코드 수정 없이 노드 연결로 결재 흐름 구성</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-ticket-detail.png" alt="ITSM 티켓 상세 화면 전체" loading="lazy">
+										<figcaption>티켓 상세 — 진행 상태·변경 이력·요구사항 분석·커뮤니케이션</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-ai-similar.png" alt="ITSM AI 유사 티켓 추천 화면" loading="lazy">
+										<figcaption>AI 도우미 — pgvector 유사도 기반 유사 티켓 추천</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-dashboard.png" alt="ITSM 관리자 대시보드 화면" loading="lazy">
+										<figcaption>MY 대시보드 — 역할별 맞춤 위젯 (관리자용)</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-ticket-list.png" alt="ITSM 티켓 목록 화면" loading="lazy">
+										<figcaption>티켓 목록 — 상태 집계와 처리 단계별 현황</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-workboard.png" alt="ITSM 워크보드 칸반 화면" loading="lazy">
+										<figcaption>워크보드 — 시스템·우선순위 필터 기반 칸반</figcaption>
+									</figure>
+								</div>
+							</div>
 							<div class="proj-grid">
 								<div>
 									<div class="panel">
@@ -1666,6 +1743,13 @@
 		<div class="drawer-body" id="drawer-body"></div>
 	</aside>
 
+	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
+		<figure>
+			<img id="lightbox-img" src="" alt="">
+			<figcaption id="lightbox-cap"></figcaption>
+		</figure>
+	</div>
+
 	<script>
 		(function () {
 			var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1708,7 +1792,31 @@
 				if (backdrop) backdrop.addEventListener('click', closeDrawer);
 				if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
 				document.addEventListener('keydown', function (e) {
-					if (e.key === 'Escape') closeDrawer();
+					if (e.key !== 'Escape') return;
+					var lb = document.getElementById('lightbox');
+					if (lb && lb.classList.contains('open')) { lb.classList.remove('open'); return; }
+					closeDrawer();
+				});
+			}
+
+			// Screenshot lightbox
+			var lightbox = document.getElementById('lightbox');
+			var lightboxImg = document.getElementById('lightbox-img');
+			var lightboxCap = document.getElementById('lightbox-cap');
+			if (lightbox && lightboxImg) {
+				document.addEventListener('click', function (e) {
+					var shot = e.target.closest('.shot');
+					if (!shot) return;
+					var img = shot.querySelector('img');
+					if (!img) return;
+					var cap = shot.querySelector('figcaption');
+					lightboxImg.src = img.src;
+					lightboxImg.alt = img.alt;
+					lightboxCap.textContent = cap ? cap.textContent : '';
+					lightbox.classList.add('open');
+				});
+				lightbox.addEventListener('click', function () {
+					lightbox.classList.remove('open');
 				});
 			}
 

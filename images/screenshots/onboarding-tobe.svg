@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#24303e"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#6b7280"/>
+    </marker>
+    <g id="person">
+      <circle cx="0" cy="-16" r="12" fill="#f4f6f8" stroke="#24303e" stroke-width="2.5"/>
+      <path d="M -20,24 Q -20,2 0,2 Q 20,2 20,24 Z" fill="#f4f6f8" stroke="#24303e" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="660" rx="16" fill="#f4f6f8"/>
+
+  <!-- title -->
+  <rect x="36" y="28" width="64" height="26" rx="13" fill="#0f766e"/>
+  <text x="68" y="46" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">TO-BE</text>
+  <text x="112" y="46" font-size="17" font-weight="700" fill="#1f2328">신규 입사자 계정 생성 프로세스 — 개선 후</text>
+
+  <!-- legend -->
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="920" y="32" width="46" height="20" rx="6" fill="#c2410c"/><text x="943" y="46" fill="#fff">수동</text>
+    <rect x="976" y="32" width="46" height="20" rx="6" fill="#1e3a5f"/><text x="999" y="46" fill="#fff">자동</text>
+    <rect x="1032" y="32" width="46" height="20" rx="6" fill="#6b7280"/><text x="1055" y="46" fill="#fff">참조</text>
+    <line x1="1092" y1="42" x2="1124" y2="42" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="1148" y="46" fill="#57606a" font-weight="500">점선</text>
+  </g>
+
+  <!-- ===== Row 1 (y=120) : 발령 담당자 → Workday → SAP → 그린넷 → AD/M365 ===== -->
+  <use href="#person" x="65" y="116"/>
+  <text x="65" y="162" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">발령 담당자</text>
+
+  <line x1="92" y1="120" x2="200" y2="120" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="128" cy="92" r="11" fill="#dc2626"/><text x="128" y="96.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <rect x="126" y="109" width="46" height="22" rx="6" fill="#c2410c"/><text x="149" y="124.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">수동</text>
+
+  <rect x="205" y="98" width="125" height="44" rx="8" fill="#ffffff" stroke="#24303e" stroke-width="2"/>
+  <text x="267.5" y="126" font-size="15" font-weight="700" fill="#1e3a5f" text-anchor="middle">Workday</text>
+
+  <line x1="330" y1="120" x2="425" y2="120" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="352" cy="92" r="11" fill="#dc2626"/><text x="352" y="96.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="392" y="96.5" font-size="13" font-weight="700" fill="#dc2626">+ 1일</text>
+  <rect x="354" y="109" width="46" height="22" rx="6" fill="#1e3a5f"/><text x="377" y="124.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">자동</text>
+
+  <rect x="430" y="98" width="110" height="44" rx="8" fill="#ffffff" stroke="#24303e" stroke-width="2"/>
+  <text x="485" y="126" font-size="15" font-weight="700" fill="#1e3a5f" text-anchor="middle">SAP</text>
+
+  <line x1="540" y1="120" x2="635" y2="120" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="562" cy="92" r="11" fill="#dc2626"/><text x="562" y="96.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <rect x="564" y="109" width="46" height="22" rx="6" fill="#1e3a5f"/><text x="587" y="124.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">자동</text>
+
+  <rect x="640" y="98" width="110" height="44" rx="8" fill="#ffffff" stroke="#24303e" stroke-width="2"/>
+  <text x="695" y="126" font-size="15" font-weight="700" fill="#1e3a5f" text-anchor="middle">그린넷</text>
+
+  <line x1="750" y1="120" x2="845" y2="120" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="772" cy="92" r="11" fill="#dc2626"/><text x="772" y="96.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+  <rect x="774" y="109" width="46" height="22" rx="6" fill="#1e3a5f"/><text x="797" y="124.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">자동</text>
+
+  <rect x="850" y="98" width="130" height="44" rx="8" fill="#ffffff" stroke="#24303e" stroke-width="2"/>
+  <text x="915" y="126" font-size="15" font-weight="700" fill="#1e3a5f" text-anchor="middle">AD / M365</text>
+
+  <!-- AD/M365 dotted 참조 to rows badges -->
+  <path d="M 950,142 V 190 H 990 V 232" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahg)"/>
+  <path d="M 990,266 V 421" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ahg)"/>
+
+  <!-- 그린넷 → 알림 발송 -->
+  <line x1="695" y1="142" x2="695" y2="225" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="662" cy="185" r="11" fill="#dc2626"/><text x="662" y="189.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+  <rect x="672" y="174" width="46" height="22" rx="6" fill="#1e3a5f"/><text x="695" y="189.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">자동</text>
+
+  <rect x="595" y="230" width="200" height="50" rx="8" fill="#4338ca"/>
+  <text x="695" y="261" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">메일 · 메신저 알림 발송</text>
+
+  <!-- ===== OA 담당자 row (y=255) ===== -->
+  <line x1="795" y1="255" x2="847" y2="255" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+
+  <use href="#person" x="880" y="251"/>
+  <text x="880" y="297" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">OA 담당자</text>
+
+  <line x1="908" y1="255" x2="1035" y2="255" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="952" cy="229" r="11" fill="#dc2626"/><text x="952" y="233.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <rect x="967" y="244" width="46" height="22" rx="6" fill="#6b7280"/><text x="990" y="259.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">참조</text>
+
+  <rect x="1040" y="233" width="110" height="44" rx="8" fill="#1f2328"/>
+  <text x="1095" y="261" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">업무 진행</text>
+
+  <!-- ===== M365 담당자 row (y=444) ===== -->
+  <path d="M 695,280 V 444 H 847" fill="none" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+
+  <use href="#person" x="880" y="440"/>
+  <text x="880" y="486" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">M365 담당자</text>
+
+  <line x1="908" y1="444" x2="1035" y2="444" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="952" cy="418" r="11" fill="#dc2626"/><text x="952" y="422.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+  <rect x="967" y="433" width="46" height="22" rx="6" fill="#6b7280"/><text x="990" y="448.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">참조</text>
+
+  <rect x="1040" y="422" width="110" height="44" rx="8" fill="#1f2328"/>
+  <text x="1095" y="450" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">업무 진행</text>
+
+  <!-- ===== Bottom row (y=560) : IT자산 ===== -->
+  <path d="M 149,131 V 560 H 200" fill="none" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+
+  <use href="#person" x="230" y="556"/>
+  <text x="230" y="602" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">발령 담당자</text>
+
+  <line x1="257" y1="560" x2="355" y2="560" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+  <circle cx="294" cy="532" r="11" fill="#dc2626"/><text x="294" y="536.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="312" y="536.5" font-size="11" fill="#57606a">결재 문서</text>
+  <rect x="297" y="549" width="46" height="22" rx="6" fill="#c2410c"/><text x="320" y="564.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">수동</text>
+
+  <use href="#person" x="390" y="556"/>
+  <text x="390" y="602" font-size="14.5" font-weight="700" fill="#1f2328" text-anchor="middle">IT자산 담당자</text>
+
+  <line x1="418" y1="560" x2="475" y2="560" stroke="#24303e" stroke-width="2" marker-end="url(#ah)"/>
+
+  <rect x="480" y="538" width="110" height="44" rx="8" fill="#1f2328"/>
+  <text x="535" y="566" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">업무 진행</text>
+</svg>

@@ -679,8 +679,8 @@
 						<span>레거시 내재화로<br>구축 비용 절감</span>
 					</div>
 					<div class="metric orange">
-						<b>연 480만 원</b>
-						<span>DB 모니터링 내재화로<br>운영 비용 절감</span>
+						<b>50% 단축</b>
+						<span>온보딩 자동화로<br>전체 처리 시간 단축</span>
 					</div>
 					<div class="metric purple">
 						<b>2,500명</b>
@@ -925,9 +925,9 @@
 				<!-- Project 02 : DB Monitoring -->
 				<article class="proj">
 					<p class="eyebrow"><b>Project 02</b>동화기업(주) · 2026.01 ~ 2026.03</p>
-					<h3 class="proj-title">자체 DB 모니터링 시스템 구축</h3>
-					<p class="proj-sum">상용 APM의 핵심 기능을 내재화한 실시간 DB Lock 모니터링 시스템을 직접 구축했습니다.</p>
-					<p class="proj-impact">연간 약 480만 원 운영 비용 절감</p>
+					<h3 class="proj-title">자체 DB 모니터링 시스템 'Argus' 구축</h3>
+					<p class="proj-sum">상용 APM의 핵심 기능만 선별 내재화한 실시간 DB Lock 모니터링 시스템을 직접 구축했습니다.</p>
+					<p class="proj-impact">연간 약 480만 원 운영 비용 절감 (APM 비용의 67%)</p>
 					<div class="proj-meta">
 						<span class="chip">Java 21</span>
 						<span class="chip">Spring Boot 4</span>
@@ -942,21 +942,25 @@
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
-										<div class="role-box">상용 APM 솔루션 활용도를 분석하여 핵심 기능을 내재화한 자체 모니터링 시스템 구축</div>
+										<div class="role-box">상용 APM 활용도 분석 결과, DB 모니터링 지표 중 실제로는 'Lock 확인'만 쓰이고 있음을 확인 — 해당 핵심 기능만 선별 내재화한 자체 모니터링 시스템 'Argus' 구축</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">기술 상세</div>
 										<div class="detail-item">
-											<b>실시간 Lock 모니터링</b>
-											<p>실시간 DB Lock 모니터링 및 세션 제어 기능 직접 구현</p>
+											<b>저부하 실시간 Lock 모니터링</b>
+											<p>Lock 유발 세션·쿼리·대기 시간을 <strong>5초 주기</strong>로 조회. 현재 상태만 경량으로 읽어오는 방식으로 <strong>모니터링 자체가 DB에 부하를 주지 않도록 설계</strong></p>
 										</div>
 										<div class="detail-item">
-											<b>즉시 조치 액션</b>
-											<p>Lock 유발 세션 및 쿼리를 시스템에서 즉시 종료할 수 있도록 액션 기능 구현</p>
+											<b>가드레일을 갖춘 세션 종료</b>
+											<p>Lock 유발 세션을 화면에서 즉시 종료하는 액션 기능 구현. <strong>종료 전 실행 쿼리를 확인하고 영향도를 판별한 뒤 선택적으로 종료</strong>하도록 설계해 무분별한 종료 방지</p>
 										</div>
 										<div class="detail-item">
-											<b>자동 알림 및 모바일 대응</b>
-											<p>Lock 임계치 초과 시 담당자 SMS 자동 알림 발송, 모바일에서도 즉시 대응 가능한 반응형 환경 구축</p>
+											<b>임계치 알림부터 조치까지 이어지는 대응 흐름</b>
+											<p>Lock 지속 시간이 임계치(30초)를 초과하면 담당자에게 SMS 자동 발송. <strong>문자 수신 → 모바일 접속 → 세션 종료</strong>까지 한 흐름으로 이어지는 반응형 환경 구축</p>
+										</div>
+										<div class="detail-item">
+											<b>보안</b>
+											<p>세션·실행 쿼리 등 민감 정보를 다루는 특성을 고려해 <strong>VPN 내부망에서만 접속</strong> 가능하도록 구성</p>
 										</div>
 									</div>
 								</div>
@@ -966,15 +970,15 @@
 										<div class="outcome-grid">
 											<div class="outcome">
 												<b>운영 비용 절감</b>
-												<p>상용 솔루션 대체로 <strong>연간 약 480만 원 운영 비용 절감</strong></p>
+												<p>APM 비용 연 720만 원 중 활용도가 낮은 DB 모니터링 구독만 선별 해지 — <strong>연간 약 480만 원(67%) 절감</strong></p>
 											</div>
 											<div class="outcome">
 												<b>장애 복구 시간(MTTR) 단축</b>
-												<p>알림부터 세션 종료까지 프로세스 일원화로 장애 복구 시간 단축</p>
+												<p><strong>SMS 알림 → 모바일 접속 → 세션 종료</strong>로 이어지는 대응 프로세스 일원화로 장애 복구 시간 단축</p>
 											</div>
 											<div class="outcome">
 												<b>대응 접근성 확보</b>
-												<p>장소 제약 없이 모바일로 즉시 장애 대응 가능</p>
+												<p>반응형 UI로 장소 제약 없이 모바일에서 현황 확인·세션 종료까지 즉시 장애 대응 가능</p>
 											</div>
 										</div>
 									</div>

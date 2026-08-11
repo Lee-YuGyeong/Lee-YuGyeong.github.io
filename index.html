@@ -467,7 +467,7 @@
 		.shot-bar span:nth-child(2) { background: #d29922; }
 		.shot-bar span:nth-child(3) { background: #3fb950; }
 		.shot img { display: block; width: 100%; height: 185px; object-fit: cover; object-position: top; }
-		.shot.diagram img { object-fit: contain; background: #f4f6f8; }
+		.shot.fit img { object-fit: contain; background: #f4f6f8; }
 		.shot figcaption {
 			padding: 9px 12px; font-size: 12.5px; color: var(--muted);
 			border-top: 1px solid var(--border-soft); line-height: 1.5;
@@ -961,6 +961,37 @@
 					<details class="proj-details">
 						<summary>상세 보기</summary>
 						<div class="proj-body">
+							<div class="panel">
+								<div class="panel-label">화면 미리보기</div>
+								<p class="shots-note">* 사내 정보 보호를 위해 호스트명·계정 등 식별 정보는 가명 처리한 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<div class="shots">
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-dashboard.png" alt="Argus 실시간 모니터링 대시보드" loading="lazy">
+										<figcaption>실시간 대시보드 — 활성·블로킹 세션과 버퍼 캐시 히트율을 5초 주기로 갱신</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-blocking-chain.png" alt="Argus 블로킹 체인 화면" loading="lazy">
+										<figcaption>블로킹 체인 — Head Blocker와 피해 세션을 계층으로 표시하고 화면에서 즉시 종료</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-kill-session.png" alt="Argus 세션 종료 확인 모달" loading="lazy">
+										<figcaption>세션 종료 — 롤백 위험을 안내하고 확인 절차를 거쳐 실행</figcaption>
+									</figure>
+									<figure class="shot fit">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-mobile-detail.png" alt="Argus 모바일 세션 상세 화면" loading="lazy">
+										<figcaption>세션 상세 — 실행 SQL과 영향도를 확인한 뒤 선택적으로 종료</figcaption>
+									</figure>
+									<figure class="shot fit">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-mobile.png" alt="Argus 모바일 대시보드 화면" loading="lazy">
+										<figcaption>모바일 대응 — SMS 수신 후 현장에서 바로 현황 확인·조치</figcaption>
+									</figure>
+								</div>
+							</div>
 							<div class="proj-grid">
 								<div>
 									<div class="panel">
@@ -1373,12 +1404,12 @@
 								<div class="panel-label">프로세스 다이어그램</div>
 								<p class="shots-note">* 개선 전/후 프로세스 비교 다이어그램입니다. 클릭하면 크게 볼 수 있습니다.</p>
 								<div class="shots">
-									<figure class="shot diagram">
+									<figure class="shot fit">
 										<div class="shot-bar"><span></span><span></span><span></span></div>
 										<img src="images/screenshots/onboarding-asis.svg" alt="개선 전 신규 입사자 계정 생성 프로세스 다이어그램" loading="lazy">
 										<figcaption>AS-IS — 담당자별 개별 요청·수기 DB 입력, 계정 생성까지 2일</figcaption>
 									</figure>
-									<figure class="shot diagram">
+									<figure class="shot fit">
 										<div class="shot-bar"><span></span><span></span><span></span></div>
 										<img src="images/screenshots/onboarding-tobe.svg" alt="개선 후 신규 입사자 계정 생성 프로세스 다이어그램" loading="lazy">
 										<figcaption>TO-BE — 전 구간 자동 연동·자동 알림, 계정 생성까지 1일</figcaption>

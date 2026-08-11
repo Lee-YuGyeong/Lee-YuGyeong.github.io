@@ -481,10 +481,33 @@
 		.lightbox.open { display: flex; }
 		.lightbox figure { margin: 0; max-width: min(1240px, 100%); max-height: 100%; }
 		.lightbox img {
-			display: block; max-width: 100%; max-height: calc(100vh - 110px);
+			display: block; max-width: 100%; max-height: calc(100vh - 140px);
 			border-radius: 10px; box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
 		}
 		.lightbox figcaption { color: #a3abb8; font-size: 13.5px; text-align: center; margin-top: 14px; }
+		.lightbox figcaption .lb-count {
+			display: block; margin-top: 6px;
+			font-family: var(--mono); font-size: 12px; color: #6e7681;
+		}
+		.lb-nav {
+			position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+			width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+			display: flex; align-items: center; justify-content: center;
+			background: rgba(22, 27, 34, .72);
+			border: 1px solid rgba(255, 255, 255, .18);
+			color: #e6edf3; font-size: 24px; line-height: 1; padding-bottom: 3px;
+			user-select: none;
+			transition: background .15s ease, border-color .15s ease;
+		}
+		.lb-nav:hover { background: rgba(48, 54, 61, .95); border-color: rgba(255, 255, 255, .42); }
+		.lb-prev { left: 20px; }
+		.lb-next { right: 20px; }
+		.lightbox.single .lb-nav { display: none; }
+		@media (max-width: 640px) {
+			.lb-nav { width: 40px; height: 40px; font-size: 21px; }
+			.lb-prev { left: 6px; }
+			.lb-next { right: 6px; }
+		}
 
 		/* ---------- Case Studies ---------- */
 		.case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: stretch; }
@@ -670,10 +693,6 @@
 				</div>
 
 				<div class="metrics">
-					<div class="metric green">
-						<b>95% 개선</b>
-						<span>결재 규정 조회 성능<br>(8.5s → 0.4s)</span>
-					</div>
 					<div class="metric blue">
 						<b>약 1억 원</b>
 						<span>레거시 내재화로<br>구축 비용 절감</span>
@@ -681,6 +700,10 @@
 					<div class="metric orange">
 						<b>50% 단축</b>
 						<span>온보딩 자동화로<br>전체 처리 시간 단축</span>
+					</div>
+					<div class="metric green">
+						<b>95% 개선</b>
+						<span>결재 규정 조회 성능<br>(8.5s → 0.4s)</span>
 					</div>
 					<div class="metric purple">
 						<b>2,500명</b>
@@ -1794,10 +1817,15 @@
 	</aside>
 
 	<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기">
+		<button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="이전 이미지">&#8249;</button>
 		<figure>
 			<img id="lightbox-img" src="" alt="">
-			<figcaption id="lightbox-cap"></figcaption>
+			<figcaption>
+				<span id="lightbox-cap"></span>
+				<span class="lb-count" id="lb-count"></span>
+			</figcaption>
 		</figure>
+		<button class="lb-nav lb-next" id="lb-next" type="button" aria-label="다음 이미지">&#8250;</button>
 	</div>
 
 	<script>
@@ -1853,20 +1881,50 @@
 			var lightbox = document.getElementById('lightbox');
 			var lightboxImg = document.getElementById('lightbox-img');
 			var lightboxCap = document.getElementById('lightbox-cap');
+			var lbCount = document.getElementById('lb-count');
+			var lbPrev = document.getElementById('lb-prev');
+			var lbNext = document.getElementById('lb-next');
+			var lbGroup = [];
+			var lbIndex = 0;
+
+			function showShot(i) {
+				if (!lbGroup.length) return;
+				lbIndex = (i + lbGroup.length) % lbGroup.length;
+				var img = lbGroup[lbIndex].querySelector('img');
+				if (!img) return;
+				var cap = lbGroup[lbIndex].querySelector('figcaption');
+				lightboxImg.src = img.src;
+				lightboxImg.alt = img.alt;
+				lightboxCap.textContent = cap ? cap.textContent : '';
+				lbCount.textContent = lbGroup.length > 1 ? (lbIndex + 1) + ' / ' + lbGroup.length : '';
+			}
+
 			if (lightbox && lightboxImg) {
 				document.addEventListener('click', function (e) {
 					var shot = e.target.closest('.shot');
 					if (!shot) return;
-					var img = shot.querySelector('img');
-					if (!img) return;
-					var cap = shot.querySelector('figcaption');
-					lightboxImg.src = img.src;
-					lightboxImg.alt = img.alt;
-					lightboxCap.textContent = cap ? cap.textContent : '';
+					// 같은 프로젝트 안의 이미지끼리만 이동
+					var scope = shot.closest('.drawer-body') || shot.closest('.proj-body') || shot.closest('article');
+					lbGroup = Array.prototype.slice.call((scope || document).querySelectorAll('.shot'));
+					lightbox.classList.toggle('single', lbGroup.length < 2);
+					showShot(lbGroup.indexOf(shot));
 					lightbox.classList.add('open');
 				});
 				lightbox.addEventListener('click', function () {
 					lightbox.classList.remove('open');
+				});
+				if (lbPrev) lbPrev.addEventListener('click', function (e) {
+					e.stopPropagation();
+					showShot(lbIndex - 1);
+				});
+				if (lbNext) lbNext.addEventListener('click', function (e) {
+					e.stopPropagation();
+					showShot(lbIndex + 1);
+				});
+				document.addEventListener('keydown', function (e) {
+					if (!lightbox.classList.contains('open')) return;
+					if (e.key === 'ArrowLeft') { e.preventDefault(); showShot(lbIndex - 1); }
+					else if (e.key === 'ArrowRight') { e.preventDefault(); showShot(lbIndex + 1); }
 				});
 			}
 

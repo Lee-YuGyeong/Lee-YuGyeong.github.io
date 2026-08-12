@@ -3,3 +3,6 @@
 
 .idea/
 .DS_Store
+
+# build-pdf.sh 가 남기는 이전 PDF 백업
+*.pdf.bak

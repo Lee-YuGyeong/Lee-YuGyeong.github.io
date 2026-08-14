@@ -681,14 +681,21 @@
 		/* 자격증은 학력과 같은 무게로 나열하면 섹션이 비대해짐 — 한 줄 칩으로 압축 */
 		.cert-block { display: flex; gap: 30px; padding: 22px 0 0; margin-top: 10px; border-top: 1px solid var(--border-soft); }
 		.cert-label { flex: 0 0 176px; padding-right: 26px; color: var(--faint); font-family: var(--mono); font-size: var(--fs-small); padding-top: 3px; }
-		.cert-list { display: flex; flex-wrap: wrap; gap: 8px; }
+		/* 칩을 늘어놓으면 오른쪽 끝이 들쭉날쭉해진다 — 취득일을 오른쪽에 맞춘 2단 목록으로 */
+		.cert-list {
+			flex: 1; min-width: 0;
+			/* 열 폭 상한을 둬서 이름과 취득일이 너무 멀어지지 않게 한다 */
+			display: grid; justify-content: start;
+			grid-template-columns: repeat(auto-fill, minmax(268px, 340px)); gap: 9px 44px;
+		}
 		.cert {
-			display: inline-flex; align-items: baseline; gap: 8px;
-			border: 1px solid var(--border-soft); border-radius: 7px;
-			background: var(--surface); padding: 5px 12px;
+			display: flex; align-items: baseline; gap: 12px;
 			font-size: var(--fs-small); font-weight: 600;
 		}
-		.cert small { color: var(--faint); font-family: var(--mono); font-size: var(--fs-caption); font-weight: 400; }
+		.cert small {
+			margin-left: auto; color: var(--faint);
+			font-family: var(--mono); font-size: var(--fs-caption); font-weight: 400;
+		}
 
 		/* ---------- Footer ---------- */
 		footer { border-top: 1px solid var(--border-soft); padding: 56px 0 72px; }
@@ -883,7 +890,8 @@
 				padding-top: 3.5mm; border-top: 1px solid var(--border-soft);
 			}
 			.key-result { margin-top: 3mm; padding-top: 2.5mm; border-top: 1px solid var(--border-soft); }
-			.cert { padding: 0; margin-right: 6mm; }
+			/* 취득일을 오른쪽에 맞춘 격자라 항목별 여백은 .cert-list 의 gap 이 담당 */
+			.cert { padding: 0; }
 
 			/* 기술 칩: 배경 알약 대신 아이콘 + 텍스트 (드로어와 같은 방식) */
 			.stack-group .chips { display: block; }

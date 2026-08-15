@@ -812,7 +812,10 @@
 		   사이트 DOM을 그대로 쓰되 인쇄에서만 덱처럼 재구성한다.
 		   빌드: ./build-pdf.sh   /   브라우저: index.html?print=1 → ⌘P(배경 그래픽 켜기)
 		   ================================================================== */
-		@page { size: A4 landscape; margin: 11mm 13mm 14mm; }
+		@page { size: A4 landscape; margin: 11mm 13mm 14mm;
+			@bottom-right { content: counter(page); font-size: 7.5pt; color: #8a94a0; font-family: 'JetBrains Mono', monospace; }
+			@bottom-left { content: "이유경 · Portfolio"; font-size: 7.5pt; color: #8a94a0; }
+		}
 		/* 표지만 여백 0 — 어두운 배경이 종이 끝까지 차도록 (음수 마진은 Chrome 인쇄에서 안 먹음) */
 		@page :first { margin: 0; }
 
@@ -1035,6 +1038,8 @@
 				content: " (" attr(data-addr) ")";
 				font-size: 8pt; font-weight: 400;
 			}
+			/* 이전 프로젝트 목록은 항목이 촘촘해 주소를 생략 (본문 링크만 표기) */
+			.side-more a[href^="http"]::after { content: none; }
 		}
 	</style>
 </head>
@@ -1117,8 +1122,8 @@
 						<span>온보딩 자동화로<br>전체 처리 시간 단축</span>
 					</div>
 					<div class="metric green">
-						<b>95% 개선</b>
-						<span>위임전결규정 조회 성능<br>(8.5s → 0.4s)</span>
+						<b>97% 개선</b>
+						<span>결재 취소 처리 성능<br>(19s → 0.5s)</span>
 					</div>
 					<div class="metric purple">
 						<b>2,500명</b>
@@ -1139,7 +1144,7 @@
 					<div class="job-period">2022.07 – 재직 중<small>(총 4년 2개월)</small></div>
 					<div class="job-body">
 						<h3>동화기업(주)</h3>
-						<p class="role">디지털혁신실 대리 · Web Developer (풀스택)</p>
+						<p class="role">디지털혁신실 대리 · Full-stack Engineer</p>
 						<ul>
 							<li>그룹웨어·전자결재·법무·IT 서비스 등 핵심 업무시스템 End-to-End 담당 (약 2,500명 규모)</li>
 							<li>요구사항 정리부터 설계·개발까지 수행, 연간 300건 이상 현업 요청 처리</li>

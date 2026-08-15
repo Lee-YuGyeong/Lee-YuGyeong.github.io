@@ -828,7 +828,7 @@
 				--slide-accent: #1a7f37;
 			}
 			body {
-				background: #fff; font-size: 10.5pt; line-height: 1.7;
+				background: #fff; font-size: 10pt; line-height: 1.6;
 				-webkit-print-color-adjust: exact; print-color-adjust: exact;
 			}
 			.container { max-width: none; padding: 0; }
@@ -850,8 +850,7 @@
 				height: 210mm; overflow: hidden; color: #e6edf3;
 				margin: 0; padding: 26mm 26mm 22mm;
 				/* 상단 액센트 바는 의사요소 대신 배경으로 (인쇄에서 더 안정적) */
-				background: #0d1117 linear-gradient(90deg, #3fb950 0%, #58a6ff 55%, #bc8cff 100%)
-					no-repeat top left / 100% 3mm;
+				background: #0d1117;
 			}
 			.hero h1 { margin-bottom: 10mm; }
 			.hero .metrics { gap: 8mm; padding-top: 9mm; }
@@ -904,7 +903,7 @@
 
 			/* ---------- 프로젝트: 1건 = 새 슬라이드, 상단에 헤더 밴드 ---------- */
 			.proj + .proj { break-before: page; border-top: none; }
-			.proj { padding: 0 0 5mm; margin: 0; }
+			.proj { padding: 0; margin: 0; }  /* 카드 사이는 페이지 넘김이므로 하단 여백 불필요 (넘치면 빈 장 발생) */
 			.proj:hover { background: none; }
 			.proj .eyebrow { margin-bottom: 1.5mm; font-size: 8pt; color: var(--faint); }
 			.proj .eyebrow b { color: var(--slide-accent); }
@@ -918,20 +917,26 @@
 
 			/* 가로 폭을 살린 2단 구성 */
 			.proj-grid { grid-template-columns: 1fr 1.3fr; gap: 12mm; }
+			/* 인쇄: 기술 스택 패널을 두 열 아래 전체 폭에 가로로 펼침 (JS가 이동) */
+			.stack-wide { margin: 0 0 7mm; break-inside: avoid; }  /* 상세 맨 앞: 헤더 칩 바로 아래, 절대 밀리지 않음 */
+			.stack-wide + .panel, .stack-wide + .proj-grid { margin-top: 0; }
+			.stack-wide .stack-groups { display: flex; flex-wrap: wrap; gap: 3mm 12mm; }
+			.stack-wide .stack-group { margin: 0; }
+			.stack-wide .stack-label { display: inline-block; margin-right: 3mm; }
 			/* --- 상자를 걷어낸 평면 레이아웃: 구분은 여백·굵기·얇은 선으로만 --- */
 			.panel, .role-box, .detail-item, .outcome,
 			.ts-problem, .ts-solution, .ts .cause, .ts-outcome,
 			.case-card, .side-card, .skill-card, .metric, .key-result, .cert {
 				border: none; background: none; border-radius: 0; padding: 0; box-shadow: none;
 			}
-			.panel + .panel { margin-top: 10mm; }
-			.panel + .proj-grid { margin-top: 10mm; }
+			.panel + .panel { margin-top: 7mm; }
+			.panel + .proj-grid { margin-top: 7mm; }
 			.panel-label {
 				font-size: 11.5pt; padding-bottom: 2mm; margin-bottom: 5mm;
 				border-bottom: 1px solid var(--border-soft);
 			}
 			.role-box { font-weight: 500; font-size: 11pt; color: var(--text); }
-			.detail-item + .detail-item, .outcome + .outcome { margin-top: 6mm; }
+			.detail-item + .detail-item, .outcome + .outcome { margin-top: 4.5mm; }
 			.detail-item b, .outcome b { font-size: 11pt; margin-bottom: 1.6mm; }
 			.outcome-grid { grid-template-columns: 1fr; gap: 6mm; }
 
@@ -975,9 +980,14 @@
 			.case-card, .side-card, .skill-card, .job, .metric, .cert-block,
 			.detail-item, .outcome, .role-box, .ts-problem, .ts-solution,
 			.ts-outcome, .ts-step, .shot, .edu-item, .stack-group,
-			.side-note, .side-more { break-inside: avoid; }
+			.side-note, .side-more,
+			.panel, .outcome-grid, .ts-grid, .key-result, .stack-group .chips { break-inside: avoid; }
 			.sec-head, .proj-title, .proj-sum, .proj-impact, .proj .eyebrow,
-			.ts-title, .panel-label, .stack-label { break-after: avoid; }
+			.ts-title, .panel-label, .stack-label, .ts-label, .ts-subject,
+			.detail-item b, .outcome b, h3, .case-card h3 { break-after: avoid; }
+			.proj-meta { break-after: avoid; }
+			/* 패널 첫 항목이 라벨과 떨어지지 않도록 */
+			.panel-label + * { break-before: avoid; }
 
 			/* ---------- 화면 미리보기: 가로 폭에 3단 ---------- */
 			/* 스크린샷은 작으면 읽히지 않으므로 2열로 크게 */
@@ -2566,7 +2576,27 @@
 			});
 			// ?print=1 로 열면 미리 펼쳐둠 — 이미지까지 다 로드된 뒤 ⌘P 하면 누락이 없음
 			var printMode = /[?&]print=1\b/.test(location.search);
-			if (printMode) expandAll();
+			if (printMode) {
+				expandAll();
+				// 인쇄 레이아웃: '기술 스택' 패널을 2단 그리드 밖으로 꺼내 전체 폭에 가로로 펼침
+				// (열 높이 불균형으로 스택 패널만 다음 장으로 밀리는 것 방지)
+				document.querySelectorAll('.proj-grid').forEach(function (grid) {
+					grid.querySelectorAll('.panel').forEach(function (panel) {
+						var label = panel.querySelector(':scope > .panel-label');
+						if (!label || label.textContent.trim() !== '기술 스택') return;
+						var wrap = document.createElement('div');
+						wrap.className = 'stack-wide panel';
+						wrap.appendChild(label);
+						var groups = document.createElement('div');
+						groups.className = 'stack-groups';
+						Array.prototype.slice.call(panel.querySelectorAll(':scope > .stack-group')).forEach(function (g) { groups.appendChild(g); });
+						wrap.appendChild(groups);
+						panel.remove();
+						var body = grid.closest('.proj-body') || grid.parentElement;
+						body.insertAdjacentElement('afterbegin', wrap);
+					});
+				});
+			}
 
 			// Scroll reveal
 			var targets = document.querySelectorAll(

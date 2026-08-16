@@ -5,147 +5,163 @@
 <title>이유경 포트폴리오</title>
 <link rel="stylesheet" href="css/fonts.css">
 <style>
+/* ── 사이트(index.html) 디자인 토큰 그대로 ── */
 @page { size: 338.7mm 190.5mm; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --ink:#1a1a1a; --muted:#555; --faint:#8a8a8a; --line:#dcdfe4; --line2:#c3c8d0;
-        --navy:#1f3864; --navy2:#2b4a80; --navy-soft:#e8edf5; --tint:#f5f6f8; }
-html, body { background:#fff; }
-body { font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo',sans-serif; color:var(--ink); font-size:14pt; line-height:1.55; word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.mono { font-family:inherit; }
+:root {
+  --bg:#f7f8fa; --surface:#fff; --surface2:#f1f3f6; --border:#dde2e9; --border-soft:#e9edf2;
+  --text:#1f2328; --muted:#57606a; --faint:#848d97;
+  --blue:#0969da; --green:#1a7f37; --purple:#8250df; --orange:#9a6700; --red:#cf222e;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.08);
+}
+html, body { background:var(--bg); }
+body { font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif; color:var(--text);
+  font-size:14pt; line-height:1.55; word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.mono { font-family:var(--mono); }
 b { font-weight:700; }
 .muted { color:var(--muted); }
 
-/* 슬라이드 기본: 왼쪽 세로 밴드 + 오른쪽 본문 */
 .slide { width:338.7mm; height:190.5mm; position:relative; overflow:hidden; break-after:page; page-break-after:always;
-  display:grid; grid-template-columns:62mm 1fr; background:#fff; }
+  display:flex; flex-direction:column; background:var(--bg); padding:13mm 18mm 15mm; }
 .slide:last-child { break-after:auto; page-break-after:auto; }
-.slide > .band { background:var(--navy); color:#fff; padding:16mm 8mm 14mm 12mm; display:flex; flex-direction:column; }
-.slide > .main { padding:15mm 18mm 15mm 16mm; display:flex; flex-direction:column; min-height:0; }
-.band .n { font-size:34pt; font-weight:800; line-height:1; letter-spacing:-.02em; color:#fff; opacity:.95; }
-.band .sec { font-size:11pt; color:#c9d3e6; margin-top:3mm; letter-spacing:.04em; }
-.band .t { font-size:15pt; font-weight:700; line-height:1.35; margin-top:10mm; color:#fff; }
-.band .meta { margin-top:auto; font-size:9.5pt; color:#c9d3e6; line-height:1.7; }
-.band .meta b { color:#fff; font-weight:600; display:block; }
-.band .meta div + div { margin-top:3mm; }
-.kicker { display:none; }
-h2 { font-size:22pt; font-weight:800; line-height:1.3; margin-bottom:2mm; letter-spacing:-.01em; color:var(--ink); }
-h2::after { content:""; display:block; width:14mm; height:1.2mm; background:var(--navy); margin-top:3.5mm; }
+.slide > .band { display:contents; }
+.slide > .main { display:contents; }
+.band .n, .band .sec, .band .meta { display:none; }
+/* 밴드의 제목은 사이트 proj-title 처럼 상단에 */
+.band .t { order:-2; font-size:22pt; font-weight:800; letter-spacing:-.02em; line-height:1.3; margin-bottom:2mm; }
+.eyebrow { order:-3; font-family:var(--mono); font-size:10.5pt; color:var(--faint); margin-bottom:3mm; }
+.eyebrow b { color:var(--text); font-weight:700; margin-right:3mm; }
+h2 { font-size:22pt; font-weight:800; letter-spacing:-.02em; line-height:1.3; margin-bottom:2mm; }
+h2::after { content:none; }
 h3 { font-size:14pt; font-weight:700; margin-bottom:2mm; }
-.sub { font-size:13pt; color:var(--muted); margin:0 0 2mm; padding-bottom:4mm; border-bottom:1px solid var(--line); }
-.foot { position:absolute; right:18mm; bottom:6mm; font-size:9pt; color:var(--faint); }
-.foot span:first-child { display:none; }
-.body { flex:1; display:flex; flex-direction:column; min-height:0; margin-top:6mm; }
+.sub { order:-1; font-size:12.5pt; color:var(--muted); margin:0 0 2.5mm; padding:0; border:0; }
+.impact { order:-1; font-size:12.5pt; font-weight:600; color:var(--green); margin:0 0 3.5mm; }
+.impact::before { content:"→"; margin-right:2.5mm; }
+.foot { position:absolute; left:18mm; right:18mm; bottom:5.5mm; display:flex; justify-content:space-between; font-family:var(--mono); font-size:9pt; color:var(--faint); }
+.body { flex:1; display:flex; flex-direction:column; min-height:0; }
+.slide.full { padding:14mm 18mm 13mm; }
 
-/* 밴드 없는 풀폭 슬라이드(표지·마무리·화면) */
-.slide.full { display:flex; flex-direction:column; padding:16mm 20mm 14mm; }
-.slide.full .foot { left:20mm; right:20mm; display:flex; justify-content:space-between; }
-.slide.full .foot span:first-child { display:inline; }
-
-/* 표지 · 마무리 */
-.slide.cover { display:flex; flex-direction:column; background:var(--navy); color:#fff; padding:28mm 26mm 22mm; }
-.cover .who { font-size:12pt; color:#c9d3e6; letter-spacing:.08em; margin-bottom:12mm; }
-.cover h1 { font-size:44pt; font-weight:800; letter-spacing:-.02em; line-height:1.15; margin-bottom:6mm; }
-.cover h1 span { display:block; font-size:16pt; font-weight:500; color:#c9d3e6; margin-top:4mm; letter-spacing:0; }
-.cover .lead { font-size:15pt; color:#dfe6f2; max-width:230mm; line-height:1.7; }
-.cover .links { display:flex; gap:10mm; font-size:11pt; color:#c9d3e6; margin-top:9mm; }
-.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:8mm; margin-top:auto; padding-top:9mm; border-top:1px solid rgba(255,255,255,.25); }
-.metric b { display:block; font-size:26pt; font-weight:800; letter-spacing:-.02em; color:#fff; }
-.metric span { font-size:11pt; color:#c9d3e6; }
-.end .contact { margin-top:14mm; font-size:14pt; color:#dfe6f2; display:grid; gap:3mm; }
-.end .contact b { color:#fff; font-weight:600; min-width:26mm; display:inline-block; }
+/* 표지 · 마무리: 사이트 히어로(다크 터미널) 톤 */
+.slide.cover { background:#0d1117; color:#e6edf3; padding:26mm 24mm 20mm; justify-content:center; }
+.cover .who { font-family:var(--mono); font-size:11.5pt; color:#3fb950; margin-bottom:10mm; }
+.cover h1 { font-size:42pt; font-weight:800; letter-spacing:-.02em; line-height:1.15; margin-bottom:6mm; color:#fff; }
+.cover h1 span { display:block; font-family:var(--mono); font-size:14pt; font-weight:500; color:#a3abb8; margin-top:5mm; letter-spacing:0; }
+.cover .lead { font-size:15pt; color:#c9d1d9; max-width:230mm; line-height:1.7; }
+.cover .links { display:flex; gap:9mm; font-family:var(--mono); font-size:10.5pt; color:#a3abb8; margin-top:9mm; }
+.cover .links span::before { content:"$ "; color:#3fb950; }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:8mm; margin-top:auto; padding-top:9mm; border-top:1px solid #30363d; }
+.metric b { display:block; font-family:var(--mono); font-size:24pt; font-weight:700; letter-spacing:-.02em; color:#fff; }
+.metric span { font-size:10.5pt; color:#a3abb8; }
+.metric:nth-child(1) b { color:#58a6ff } .metric:nth-child(2) b { color:#3fb950 } .metric:nth-child(3) b { color:#d29922 } .metric:nth-child(4) b { color:#bc8cff }
+.end .contact { margin-top:12mm; font-family:var(--mono); font-size:12.5pt; color:#c9d1d9; display:grid; gap:3mm; }
+.end .contact b { color:#3fb950; font-weight:600; min-width:26mm; display:inline-block; }
 
 /* 목차 */
-.tl { display:grid; grid-template-columns:repeat(7,1fr); gap:3mm; margin-top:7mm; }
-.tl div { border-top:2pt solid var(--navy); padding-top:2.5mm; font-size:11pt; }
-.tl div b { display:block; font-size:12.5pt; margin-bottom:.5mm; color:var(--navy); }
+.tl { display:grid; grid-template-columns:repeat(7,1fr); gap:3mm; margin-top:6mm; }
+.tl div { background:var(--surface); border:1px solid var(--border); border-radius:2.5mm; padding:3.5mm 4mm; font-size:10.5pt; }
+.tl div b { display:block; font-family:var(--mono); font-size:11pt; margin-bottom:1mm; color:var(--green); }
 .tl div span { color:var(--muted); }
-.tl div.ops { border-color:var(--line2); } .tl div.ops b { color:var(--muted); }
-.toc { display:grid; grid-template-columns:1fr 1fr; gap:0 16mm; margin-top:7mm; }
-.toc li { list-style:none; display:flex; align-items:baseline; gap:5mm; padding:4mm 0; border-bottom:1px solid var(--line); font-size:15pt; }
-.toc li .n { color:var(--navy); font-weight:800; min-width:9mm; }
-.toc li .d { color:var(--muted); font-size:11.5pt; margin-left:auto; }
+.tl div.ops b { color:var(--faint); }
+.toc { display:grid; grid-template-columns:1fr 1fr; gap:4mm 10mm; margin-top:7mm; }
+.toc li { list-style:none; display:flex; align-items:baseline; gap:5mm; padding:4.5mm 5mm; background:var(--surface); border:1px solid var(--border); border-radius:2.5mm; font-size:14.5pt; box-shadow:var(--shadow); }
+.toc li .n { font-family:var(--mono); color:var(--green); font-weight:700; min-width:9mm; }
+.toc li .d { color:var(--muted); font-size:11pt; margin-left:auto; }
 
 /* 2단 */
-.cols { display:grid; grid-template-columns:1fr 1fr; gap:14mm; flex:1; min-height:0; }
-.cols.w60 { grid-template-columns:1.3fr 1fr; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:10mm; flex:1; min-height:0; }
+.cols.w60 { grid-template-columns:1.55fr 1fr; }
 .cols.w40 { grid-template-columns:1fr 1.3fr; }
 
-/* 블록·목록 */
-.block { margin-bottom:6mm; }
-.block h3 { font-size:12.5pt; color:var(--navy); padding-bottom:1.5mm; border-bottom:1.5px solid var(--navy); margin-bottom:3.5mm; letter-spacing:.02em; }
+/* 카드(패널) — 사이트 .panel */
+.block { background:var(--surface); border:1px solid var(--border); border-radius:3mm; padding:4mm 5.5mm; margin-bottom:4mm; box-shadow:var(--shadow); }
+.block h3 { font-family:var(--mono); font-size:10pt; letter-spacing:.06em; color:var(--faint); text-transform:uppercase; padding-bottom:1.5mm; border-bottom:1px solid var(--border-soft); margin-bottom:3mm; }
+.block h3::before { content:"# "; color:var(--green); }
 ul.list { list-style:none; }
-ul.list li { position:relative; padding-left:5mm; margin-bottom:3.2mm; font-size:13.5pt; line-height:1.55; }
-ul.list li::before { content:""; position:absolute; left:0; top:.6em; width:2mm; height:2mm; background:var(--navy); }
-ul.list.tight li { margin-bottom:2.2mm; font-size:12.5pt; }
-.meta { display:flex; flex-wrap:wrap; gap:2mm 9mm; font-size:12pt; color:var(--muted); margin:3mm 0 4mm; }
-.meta span b { color:var(--ink); font-weight:600; margin-right:1.5mm; }
-.chips { display:flex; flex-wrap:wrap; gap:2mm 2.5mm; margin-top:2mm; margin-bottom:2mm; }
-.chip { font-size:10.5pt; padding:1mm 3.2mm; background:var(--navy-soft); color:var(--navy); border-radius:1mm; }
+ul.list li { position:relative; padding-left:5mm; margin-bottom:2.4mm; font-size:12.5pt; line-height:1.5; }
+ul.list li::before { content:"•"; position:absolute; left:0; top:0; color:var(--faint); }
+ul.list.tight li { margin-bottom:2mm; font-size:12pt; }
+.meta { display:flex; flex-wrap:wrap; gap:2mm 8mm; font-family:var(--mono); font-size:10pt; color:var(--muted); margin:0 0 3.5mm; }
+.meta span b { color:var(--text); font-weight:600; margin-right:1.5mm; }
+.chips { display:flex; flex-wrap:wrap; gap:2mm 2.5mm; margin-top:1mm; }
+.chip { font-family:var(--mono); font-size:9pt; font-weight:500; padding:.8mm 3mm; border-radius:1.5mm; color:var(--muted); background:var(--surface2); white-space:nowrap; }
 .chip + .chip::before { content:none; }
 
-/* 성과 카드 */
+/* 성과 — 사이트 .key-result */
 .hi { display:grid; grid-template-columns:repeat(3,1fr); gap:5mm; margin-top:auto; }
-.hi div { background:var(--tint); border-top:2.5pt solid var(--navy); padding:4mm 5mm 4.5mm; }
-.hi b { display:block; font-size:19pt; font-weight:800; letter-spacing:-.01em; margin-bottom:1.5mm; color:var(--navy); }
-.hi span { font-size:11.5pt; color:var(--muted); line-height:1.5; }
+.hi div { background:color-mix(in srgb,var(--green) 9%,transparent); border-radius:3mm; padding:4mm 5.5mm 4.5mm; }
+.hi div:nth-child(2) { background:color-mix(in srgb,var(--blue) 9%,transparent); }
+.hi div:nth-child(3) { background:color-mix(in srgb,var(--purple) 9%,transparent); }
+.hi div:nth-child(4) { background:color-mix(in srgb,var(--orange) 9%,transparent); }
+.hi b { display:block; font-family:var(--mono); font-size:19pt; font-weight:700; letter-spacing:-.01em; margin-bottom:1.5mm; color:var(--green); }
+.hi div:nth-child(2) b { color:var(--blue); } .hi div:nth-child(3) b { color:var(--purple); } .hi div:nth-child(4) b { color:var(--orange); }
+.hi span { font-size:11pt; color:var(--muted); line-height:1.5; }
 .hi.two { grid-template-columns:repeat(2,1fr); }
 .hi.four { grid-template-columns:repeat(4,1fr); }
 .hi.stackv { grid-template-columns:1fr; margin-top:0; }
+.hi.stackv div { padding:3mm 4.5mm 3.2mm; }
+.hi.stackv b { font-size:15pt; margin-bottom:.8mm; }
+.hi.stackv span { font-size:10.5pt; }
 
-/* 스크린샷 */
+/* 스크린샷 — 사이트 .shot (가짜 브라우저 바) */
 .shots { display:grid; gap:6mm; flex:1; min-height:0; }
 .shots.g2 { grid-template-columns:1fr 1fr; }
 .shots.g3 { grid-template-columns:repeat(3,1fr); }
 .shots.g2x2 { grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
 .shot { display:flex; flex-direction:column; min-height:0; }
-.shot .img { flex:1; min-height:0; border:1px solid var(--line2); border-radius:1.5mm; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 1mm 4mm rgba(0,0,0,.08); }
+.shot .img { flex:1; min-height:0; border:1px solid var(--border); border-radius:2.5mm; overflow:hidden; background:var(--surface); display:flex; flex-direction:column; box-shadow:var(--shadow); position:relative; padding-top:6mm; }
+.shot .img::before { content:""; position:absolute; top:0; left:0; right:0; height:6mm; background:var(--surface2); border-bottom:1px solid var(--border-soft); }
+.shot .img::after { content:""; position:absolute; top:2.1mm; left:3mm; width:1.8mm; height:1.8mm; border-radius:50%; background:#ff5f57; box-shadow:3.2mm 0 0 #febc2e, 6.4mm 0 0 #28c840; }
 .shot img { width:100%; height:100%; object-fit:contain; display:block; }
 .shot.top img { object-fit:cover; object-position:top; }
-.shot figcaption { font-size:11.5pt; color:var(--muted); margin-top:2.5mm; }
-.shot figcaption b { color:var(--ink); font-weight:600; }
+.shot figcaption { font-size:11pt; color:var(--muted); margin-top:2.5mm; }
+.shot figcaption b { color:var(--text); font-weight:600; }
 .shot.phone .img { width:60mm; margin:0 auto; }
 .shot.phone { align-items:center; }
-.hero-shot { flex:1; min-height:0; border:1px solid var(--line2); border-radius:1.5mm; overflow:hidden; box-shadow:0 1.5mm 6mm rgba(0,0,0,.12); background:#fff; }
+.hero-shot { flex:1; min-height:0; border:1px solid var(--border); border-radius:2.5mm; overflow:hidden; box-shadow:var(--shadow); background:var(--surface); position:relative; padding-top:6mm; }
+.hero-shot::before { content:""; position:absolute; top:0; left:0; right:0; height:6mm; background:var(--surface2); border-bottom:1px solid var(--border-soft); }
+.hero-shot::after { content:""; position:absolute; top:2.1mm; left:3mm; width:1.8mm; height:1.8mm; border-radius:50%; background:#ff5f57; box-shadow:3.2mm 0 0 #febc2e, 6.4mm 0 0 #28c840; }
 .hero-shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
 
-/* 트러블슈팅 */
-.ts { display:grid; grid-template-columns:1fr 1fr; gap:14mm; flex:1; align-content:start; margin-top:6mm; }
-.ts .lbl { font-size:12pt; font-weight:800; margin-bottom:3.5mm; letter-spacing:.06em; }
-.ts .p .lbl { color:#b3261e; } .ts .s .lbl { color:var(--navy); }
-.ts p { font-size:13.5pt; margin-bottom:4mm; line-height:1.6; }
-.ts .cause { background:#fbf1f0; border-left:2.5pt solid #b3261e; padding:4mm 5.5mm; font-size:13pt; line-height:1.6; }
+/* 트러블슈팅 — 사이트 .ts */
+.ts { display:grid; grid-template-columns:1fr 1fr; gap:8mm; flex:1; align-content:start; }
+.ts > div { background:var(--surface); border:1px solid var(--border); border-radius:3mm; padding:5mm 6mm; box-shadow:var(--shadow); }
+.ts .lbl { font-family:var(--mono); font-size:10.5pt; font-weight:700; margin-bottom:3.5mm; letter-spacing:.06em; }
+.ts .p .lbl { color:var(--red); } .ts .s .lbl { color:var(--green); }
+.ts p { font-size:13pt; margin-bottom:4mm; line-height:1.6; }
+.ts .cause { background:color-mix(in srgb,var(--red) 7%,transparent); border-left:2.5pt solid var(--red); padding:3.5mm 5mm; font-size:12.5pt; line-height:1.6; border-radius:0 2mm 2mm 0; }
 .ts .cause b { display:block; margin-bottom:1mm; }
 .step { display:flex; gap:4mm; margin-bottom:5mm; }
-.step .n { flex:0 0 8mm; height:8mm; border-radius:50%; background:var(--navy); color:#fff; font-weight:800; font-size:11pt; display:flex; align-items:center; justify-content:center; }
+.step .n { flex:0 0 7.5mm; height:7.5mm; border-radius:50%; background:var(--green); color:#fff; font-family:var(--mono); font-weight:700; font-size:10.5pt; display:flex; align-items:center; justify-content:center; }
 .step .n::after { content:none; }
-.step b { display:block; margin-bottom:1mm; font-size:13.5pt; }
-.step p { font-size:13pt; color:var(--muted); margin:0; line-height:1.55; }
-.outcome { margin-top:2mm; padding:4mm 5mm; background:var(--navy-soft); display:flex; align-items:baseline; gap:5mm; }
-.outcome .lbl { font-size:11pt; color:var(--navy); font-weight:700; letter-spacing:.06em; }
-.outcome .big { font-size:15pt; font-weight:800; color:var(--navy); }
-.outcome .note { font-size:12pt; color:var(--muted); }
+.step b { display:block; margin-bottom:1mm; font-size:13pt; }
+.step p { font-size:12.5pt; color:var(--muted); margin:0; line-height:1.55; }
+.outcome { margin-top:2mm; padding:3.5mm 5mm; background:color-mix(in srgb,var(--green) 9%,transparent); border-radius:2.5mm; display:flex; align-items:baseline; gap:5mm; flex-wrap:wrap; }
+.outcome .lbl { font-family:var(--mono); font-size:9.5pt; color:var(--faint); letter-spacing:.08em; flex-basis:100%; }
+.outcome .big { font-family:var(--mono); font-size:16pt; font-weight:700; color:var(--green); }
+.outcome .note { font-size:11.5pt; color:var(--muted); }
 
-/* 성능 표 */
-table.perf { width:100%; border-collapse:collapse; font-size:13pt; margin-top:6mm; }
-table.perf th { text-align:left; font-size:11.5pt; color:#fff; background:var(--navy); font-weight:600; padding:3.5mm 4mm; }
-table.perf td { padding:5.5mm 4mm; border-bottom:1px solid var(--line); vertical-align:top; }
-table.perf tr:nth-child(even) td { background:var(--tint); }
-table.perf td.r { white-space:nowrap; font-weight:800; font-size:17pt; color:var(--navy); }
-table.perf td.r small { display:block; font-size:11pt; color:var(--muted); font-weight:500; }
-table.perf .old { color:var(--faint); text-decoration:line-through; margin-right:1.5mm; font-weight:500; font-size:13pt; }
+/* 성능 표 — 사이트 case-card 톤 */
+table.perf { width:100%; border-collapse:separate; border-spacing:0; font-size:12.5pt; margin-top:5mm; background:var(--surface); border:1px solid var(--border); border-radius:3mm; overflow:hidden; box-shadow:var(--shadow); }
+table.perf th { text-align:left; font-family:var(--mono); font-size:9.5pt; letter-spacing:.06em; color:var(--faint); font-weight:600; padding:3.5mm 5mm; background:var(--surface2); border-bottom:1px solid var(--border); }
+table.perf td { padding:5mm 5mm; border-bottom:1px solid var(--border-soft); vertical-align:top; }
+table.perf tr:last-child td { border-bottom:none; }
+table.perf td.r { white-space:nowrap; font-family:var(--mono); font-weight:700; font-size:16pt; color:var(--green); }
+table.perf td.r small { display:block; font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:10.5pt; color:var(--muted); font-weight:500; }
+table.perf .old { color:var(--faint); text-decoration:line-through; margin-right:1.5mm; font-weight:500; font-size:12pt; }
 
-/* 스택 */
-.stack { display:grid; grid-template-columns:repeat(2,1fr); gap:0 16mm; margin-top:6mm; }
-.stack .row { display:grid; grid-template-columns:36mm 1fr; gap:4mm; padding:4.5mm 0; border-bottom:1px solid var(--line); font-size:13pt; }
-.stack .row b { font-size:12pt; color:var(--navy); letter-spacing:.03em; }
+/* 스택 — 사이트 skill-card */
+.stack { display:grid; grid-template-columns:repeat(2,1fr); gap:5mm 8mm; margin-top:5mm; }
+.stack .row { display:grid; grid-template-columns:34mm 1fr; gap:4mm; padding:4mm 5mm; background:var(--surface); border:1px solid var(--border); border-radius:2.5mm; font-size:12pt; box-shadow:var(--shadow); }
+.stack .row b { font-family:var(--mono); font-size:10pt; color:var(--green); letter-spacing:.04em; }
 </style>
 </head>
 <body>
 
 <!-- 1. 표지 -->
 <section class="slide cover">
-  <div class="who">PORTFOLIO</div>
-  <h1>이유경<span>Full-stack Engineer · 경력 4년 2개월</span></h1>
+  <div class="who">user@dev:~/portfolio$ cat profile</div>
+  <h1>이유경<span>Full-stack Engineer · 4y 2m</span></h1>
   <p class="lead">약 2,500명이 사용하는 그룹사 기간 시스템(그룹웨어·전자결재·법무·IT 서비스)을 전담 기획자 없이 요구사항 정리부터 설계·개발·운영까지 담당하고 있습니다.</p>
   <div class="links"><span>lyg6452620@gmail.com</span><span>lee-yugyeong.github.io</span><span>github.com/Lee-YuGyeong</span></div>
   <div class="metrics">
@@ -158,7 +174,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 2. 요약 + 목차 -->
 <section class="slide">
-  <div class="band"><div class="n">00</div><div class="sec">OVERVIEW</div><div class="t">경력 요약 및 목차</div></div>
+  <div class="band"><p class="eyebrow"><b>Overview</b></p><div class="t">경력 요약 및 목차</div></div>
   <div class="main">
   <p class="sub">동화기업(주) 디지털혁신실 · 2022.07 ~ 재직 중 · 그룹웨어·전자결재·법무·IT 서비스 운영과 함께 수행한 프로젝트</p>
   <div class="tl">
@@ -184,23 +200,20 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 3. ITSM 개요 -->
 <section class="slide">
-  <div class="band"><div class="n">01</div><div class="sec">PROJECT</div><div class="t">사내 차세대 ITSM 구축 — Dongwha IT Service</div><div class="meta"><div><b>기간</b>2026.04 ~ 진행 중</div><div><b>팀</b>4명 (풀스택 2, 모바일 1, 디자이너 1)</div><div><b>역할</b>풀스택 — 워크플로 엔진 · AI · 알림 · ITGC 권한 · 백로그/워크보드 · 모바일 웹뷰</div></div></div>
+  <div class="band"><p class="eyebrow"><b>Project 01</b>동화기업(주) · 2026.04 ~ 진행 중</p><div class="t">사내 차세대 ITSM 구축 — Dongwha IT Service</div></div>
+  <div class="meta"><span><b>팀</b>4명 (풀스택 2, 모바일 1, 디자이너 1)</span></div></div>
   <div class="main">
   <p class="sub">접수 → 결재 → 처리 → 종결·감사를 하나의 티켓 흐름으로 통합한 Jira 스타일 사내 ITSM</p>
+  <p class="impact">AI 기능 7종 구현 — 요청 자가 해결 · 대화 기반 티켓 생성 · 유사 티켓 추천 등</p>
   
   <div class="cols w60" style="margin-top:6mm">
     <div>
-      <div class="block"><h3>배경</h3>
+      <div class="block"><h3>배경 · 수행</h3>
         <ul class="list">
-          <li>기존 IT서비스는 <b>Git·개발 서버 없이 운영</b> — 소스 신뢰성·변경 검증 불가, ITGC 변경관리 관점에서도 지속 불가</li>
-          <li>부분 개선 대신 신규 구축 — 처리 이력을 정형 데이터로 쌓아 <b>AI 기능의 기반</b>으로</li>
-        </ul>
-      </div>
-      <div class="block"><h3>수행</h3>
-        <ul class="list">
-          <li><b>워크플로 엔진</b> — 코드 수정 없이 관리자 화면에서 승인 경로 생성·변경</li>
-          <li><b>AI 기능 7종</b> — Bedrock + pgvector RAG. 자가 해결, 요청서 점검, 유사 티켓 추천 등</li>
-          <li><b>멀티채널 알림</b> — 웹 · Teams DM · 모바일 푸시 + 딥링크, 앱 내 화면은 웹뷰</li>
+          <li>기존 IT서비스는 <b>Git·개발 서버 없이 운영</b> — 부분 개선 대신 신규 구축, 처리 이력을 정형 데이터로 쌓아 <b>AI 기능의 기반</b>으로</li>
+          <li><b>워크플로 엔진</b> — 코드 수정 없이 관리자 화면에서 승인 경로 변경</li>
+          <li><b>AI 기능 7종</b> — Bedrock + pgvector RAG (자가 해결·요청서 점검·유사 티켓 추천 등)</li>
+          <li><b>멀티채널 알림</b> — 웹 · Teams DM · 모바일 푸시 + 딥링크</li>
           <li><b>ITGC 권한·감사</b> — 기능/가시성 두 축 권한, 상태 변경 자동 증적</li>
         </ul>
       </div>
@@ -208,7 +221,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
     </div>
     <div style="display:flex;flex-direction:column;min-height:0">
       <div class="hero-shot"><img src="images/screenshots/itsm-workflow-editor.png" alt=""></div>
-      <div class="muted" style="font-size:11.5pt;margin-top:2.5mm"><b style="color:var(--ink)">워크플로 편집기</b> — 노드 연결로 결재 흐름 구성</div>
+      <div class="muted" style="font-size:11.5pt;margin-top:2.5mm"><b style="color:var(--text)">워크플로 편집기</b> — 노드 연결로 결재 흐름 구성</div>
     </div>
   </div>
   <div class="foot"><span>이유경 · Portfolio</span><span>3</span></div>
@@ -217,7 +230,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 4. ITSM 화면 -->
 <section class="slide full">
-  <div style="font-size:11pt;color:var(--navy);font-weight:700;letter-spacing:.06em">01 · PROJECT</div>
+  <p class="eyebrow"><b>Project 01</b>동화기업(주)</p>
   <h2>ITSM 주요 화면</h2>
   <div class="main" style="padding:0;display:contents">
   <div class="body">
@@ -234,7 +247,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 5. ITSM AI + 설계 결정 -->
 <section class="slide">
-  <div class="band"><div class="n">01</div><div class="sec">PROJECT</div><div class="t">ITSM — AI 기능 및 설계 의사결정</div></div>
+  <div class="band"><p class="eyebrow"><b>Project 01</b>동화기업(주)</p><div class="t">ITSM — AI 기능 및 설계 의사결정</div></div>
   <div class="main">
   <div class="cols">
     <div>
@@ -267,7 +280,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 6. ITSM 트러블슈팅 -->
 <section class="slide">
-  <div class="band"><div class="n">01</div><div class="sec">PROJECT</div><div class="t">ITSM — 트러블슈팅: 유사도 정렬로 인한 웹/앱 오분류</div></div>
+  <div class="band"><p class="eyebrow"><b>Project 01</b>동화기업(주)</p><div class="t">ITSM — 트러블슈팅: 유사도 정렬로 인한 웹/앱 오분류</div></div>
   <div class="main">
   <div class="ts">
     <div class="p">
@@ -289,9 +302,11 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 7. Argus 개요 -->
 <section class="slide">
-  <div class="band"><div class="n">02</div><div class="sec">PROJECT</div><div class="t">자체 DB 모니터링 시스템 'Argus' 구축</div><div class="meta"><div><b>기간</b>2026.01 ~ 2026.03</div><div><b>팀</b>단독 (기획·설계·개발·배포)</div><div><b>스택</b>Java 21 · Spring Boot 4 · Thymeleaf · MSSQL · AWS S3</div></div></div>
+  <div class="band"><p class="eyebrow"><b>Project 02</b>동화기업(주) · 2026.01 ~ 2026.03</p><div class="t">자체 DB 모니터링 시스템 'Argus' 구축</div></div>
+  <div class="meta"><span><b>팀</b>단독 (기획·설계·개발·배포)</span></div></div>
   <div class="main">
   <p class="sub">상용 APM(연 720만 원)에서 실제 쓰이던 DB 모니터링 기능은 Lock 확인뿐 — 그 기능만 선별해 자체 구축</p>
+  <p class="impact">연간 약 480만 원 운영 비용 절감 (APM 비용의 67%)</p>
   
   <div class="cols w60" style="margin-top:6mm">
     <div>
@@ -303,14 +318,13 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
           <li><b>접근 통제</b> — 민감 정보를 다루므로 사내 내부망 전용</li>
         </ul>
       </div>
-      <div class="hi stackv" style="gap:3mm">
-        <div><b>연간 약 480만 원 절감</b><span>APM 720만 원 중 활용도 낮은 DB 모니터링만 선별 해지 (67%)</span></div>
-        <div><b>MTTR 단축 · 근무 외 시간 대응</b><span>알림부터 세션 종료까지 일원화, 반응형 UI로 장소 제약 없이 조치</span></div>
-      </div>
     </div>
-    <div style="display:flex;flex-direction:column;min-height:0">
-      <div class="hero-shot"><img src="images/screenshots/argus-dashboard.png" alt=""></div>
-      <div class="muted" style="font-size:11.5pt;margin-top:2.5mm"><b style="color:var(--ink)">실시간 대시보드</b> — 활성·블로킹 세션, 버퍼 캐시 히트율 5초 갱신</div>
+    <div style="display:flex;flex-direction:column;min-height:0;gap:4mm">
+      <div class="hero-shot" style="flex:1"><img src="images/screenshots/argus-dashboard.png" alt=""></div>
+      <div class="hi two" style="margin-top:0;gap:4mm">
+        <div><b>480만 원</b><span>연간 절감 (APM 비용의 67%)</span></div>
+        <div><b>MTTR 단축</b><span>알림→종료 일원화, 모바일 즉시 조치</span></div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>이유경 · Portfolio</span><span>7</span></div>
@@ -319,7 +333,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 8. Argus 화면 -->
 <section class="slide full">
-  <div style="font-size:11pt;color:var(--navy);font-weight:700;letter-spacing:.06em">02 · PROJECT</div>
+  <p class="eyebrow"><b>Project 02</b>동화기업(주)</p>
   <h2>Argus 주요 화면</h2>
   <div class="main" style="padding:0;display:contents">
   <div class="body">
@@ -335,9 +349,11 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 9. 대외 서비스 개요 -->
 <section class="slide">
-  <div class="band"><div class="n">03</div><div class="sec">PROJECT</div><div class="t">전사 대외 서비스 현대화 (ASP → Spring Boot)</div><div class="meta"><div><b>기간</b>2025.07 ~ 진행 중 (2026.10 종료 예정)</div><div><b>팀</b>백엔드 단독 (프론트엔드 별도)</div><div><b>운영 중</b>www.dongwha.com<br>www.dongwhaculturevillage.com</div></div></div>
+  <div class="band"><p class="eyebrow"><b>Project 03</b>동화기업(주) · 2025.07 ~ 진행 중 (2026.10 종료 예정)</p><div class="t">전사 대외 서비스 현대화 (ASP → Spring Boot)</div></div>
+  <div class="meta"><span><b>팀</b>백엔드 단독 (프론트엔드 별도)</span></div></div>
   <div class="main">
   <p class="sub">동화그룹 홈페이지 → 컬처빌리지 → 동화일렉트로라이트, 3개 사이트 순차 전환의 백엔드 전체 단독 담당</p>
+  <p class="impact">외주 견적 약 1억 원 내재화 · 2개 사이트 정식 오픈</p>
   
   <div class="cols">
     <div>
@@ -366,7 +382,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 10. 대외 서비스 트러블슈팅 -->
 <section class="slide">
-  <div class="band"><div class="n">03</div><div class="sec">PROJECT</div><div class="t">대외 서비스 — 트러블슈팅: 이중화 환경의 Azure AD 인증 실패</div></div>
+  <div class="band"><p class="eyebrow"><b>Project 03</b>동화기업(주)</p><div class="t">대외 서비스 — 트러블슈팅: 이중화 환경의 Azure AD 인증 실패</div></div>
   <div class="main">
   <div class="ts">
     <div class="p">
@@ -388,7 +404,9 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 11. 온보딩 -->
 <section class="slide">
-  <div class="band"><div class="n">04</div><div class="sec">PROJECT</div><div class="t">신규 입사자 온보딩 프로세스 시스템화 및 자동화</div><div class="meta"><div><b>기간</b>2025.02 ~ 2025.05</div><div><b>팀</b>단독 (AS-IS 분석 · TO-BE 설계 · 개발)</div><div><b>스택</b>Java · Spring · MSSQL · SAP 인사 연동</div></div></div>
+  <div class="band"><p class="eyebrow"><b>Project 04</b>동화기업(주) · 2025.02 ~ 2025.05</p><div class="t">신규 입사자 온보딩 프로세스 시스템화 및 자동화</div></div>
+  <p class="impact">온보딩 전체 처리 시간 약 50% 단축 · 계정 생성 2일 → 1일</p>
+  <div class="meta"><span><b>팀</b>단독 (AS-IS 분석 · TO-BE 설계 · 개발)</span></div></div>
   <div class="main">
   
   <div class="cols" style="grid-template-columns:1.6fr 1fr;gap:12mm;margin-top:2mm">
@@ -414,7 +432,8 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 12. 배치 + 인증 -->
 <section class="slide">
-  <div class="band"><div class="n">05</div><div class="sec">PROJECT</div><div class="t">배치 시스템 독립화 · 전사 공통 인증 및 Failover 체계</div></div>
+  <div class="band"><p class="eyebrow"><b>Project 05</b>동화기업(주) · 2024 ~ 2025</p><div class="t">배치 시스템 독립화 · 전사 공통 인증 및 Failover 체계</div></div>
+  <p class="impact">배치 장애 전파 차단 · 외부 IDP 장애 시에도 로그인 유지</p>
   <div class="main">
   <div class="cols">
     <div>
@@ -446,7 +465,9 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 13. 상시 운영 -->
 <section class="slide">
-  <div class="band"><div class="n">06</div><div class="sec">OPERATIONS</div><div class="t">전사 공통 서비스 상시 운영 및 그룹웨어 고도화</div><div class="meta"><div><b>기간</b>2022.07 ~ 현재</div><div><b>담당</b>단독 (전담 기획자 없음)</div><div><b>대상</b>그룹웨어·전자결재·법무·IT 서비스<br>약 2,500명</div></div></div>
+  <div class="band"><p class="eyebrow"><b>Operations</b>동화기업(주) · 2022.07 ~ 현재</p><div class="t">전사 공통 서비스 상시 운영 및 그룹웨어 고도화</div></div>
+  <p class="impact">연간 300건 이상 요청 처리 · 반복 요청의 구조적 제거</p>
+  <div class="meta"><span><b>담당</b>단독 (전담 기획자 없음)</span></div></div>
   <div class="main">
     <div class="cols w40" style="margin-top:4mm">
     <div>
@@ -475,7 +496,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 14. 성능 개선 -->
 <section class="slide">
-  <div class="band"><div class="n">07</div><div class="sec">PERFORMANCE</div><div class="t">성능 개선 사례</div></div>
+  <div class="band"><p class="eyebrow"><b>Performance</b></p><div class="t">성능 개선 사례</div></div>
   <div class="main">
   <p class="sub">상시 운영 중 수행한 성능 최적화 4건 — 문제 인지부터 원인 분석, 조치까지 단독 수행</p>
   <table class="perf">
@@ -493,7 +514,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 15. 기술 스택 -->
 <section class="slide">
-  <div class="band"><div class="n">08</div><div class="sec">TECH STACK</div><div class="t">기술 스택</div></div>
+  <div class="band"><p class="eyebrow"><b>Tech Stack</b></p><div class="t">기술 스택</div></div>
   <div class="main">
   <div class="stack">
     <div class="row"><b>LANGUAGE</b><span>Java, JavaScript / TypeScript</span></div>
@@ -512,8 +533,8 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 
 <!-- 16. 마무리 -->
 <section class="slide cover end">
-  <div class="who">THANK YOU</div>
-  <h1>이유경</h1>
+  <div class="who">user@dev:~/portfolio$ echo "thank you"</div>
+  <h1 style="font-size:28pt;line-height:1.4">시스템의 안정성을 높이고<br>운영 비용을 절감하는 엔지니어,<br>이유경이 되겠습니다.</h1>
   <div class="contact">
     <div><b>Email</b>lyg6452620@gmail.com</div>
     <div><b>Portfolio</b>https://lee-yugyeong.github.io</div>

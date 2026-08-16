@@ -69,9 +69,11 @@ h3 { font-size:14pt; font-weight:700; margin-bottom:2mm; }
 .toc li .d { color:var(--muted); font-size:11pt; margin-left:auto; }
 
 /* 2단 */
-.cols { display:grid; grid-template-columns:1fr 1fr; gap:10mm; flex:1; min-height:0; }
-.cols.w60 { grid-template-columns:1.55fr 1fr; }
-.cols.w40 { grid-template-columns:1fr 1.3fr; }
+.cols, .cols.w60, .cols.w40 { display:grid; grid-template-columns:1.5fr 1fr; gap:12mm; flex:1; min-height:0; align-items:start; }
+.cols > .vis { display:flex; flex-direction:column; min-height:0; height:100%; gap:5mm; }
+.cols > .vis .hero-shot { flex:1; }
+.cols > .vis .cap { font-size:11pt; color:var(--muted); }
+.cols > .vis .cap b { color:var(--text); font-weight:600; }
 
 /* 카드(패널) — 사이트 .panel */
 .block { padding:0; margin-bottom:6mm; }
@@ -117,7 +119,7 @@ ul.list.tight li { margin-bottom:2mm; font-size:12pt; }
 .hero-shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
 
 /* 트러블슈팅 — 사이트 .ts */
-.ts { display:grid; grid-template-columns:1fr 1fr; gap:8mm; flex:1; align-content:start; }
+.ts { display:grid; grid-template-columns:1.5fr 1fr; gap:12mm; flex:1; align-items:start; }
 .ts > div { padding:0; }
 .ts .lbl { font-family:var(--mono); font-size:10.5pt; font-weight:700; margin-bottom:3.5mm; letter-spacing:.06em; }
 .ts .p .lbl { color:var(--red); } .ts .s .lbl { color:var(--green); }
@@ -212,9 +214,9 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
       </div>
       <div class="chips"><span class="chip">Java 21</span><span class="chip">Spring Boot 4.0</span><span class="chip">Nuxt 3 · Vue 3</span><span class="chip">PostgreSQL(Aurora)</span><span class="chip">pgvector</span><span class="chip">AWS Bedrock</span><span class="chip">Docker</span></div>
     </div>
-    <div style="display:flex;flex-direction:column;min-height:0">
+    <div class="vis">
       <div class="hero-shot"><img src="images/screenshots/itsm-workflow-editor.png" alt=""></div>
-      <div class="muted" style="font-size:11.5pt;margin-top:2.5mm"><b style="color:var(--text)">워크플로 편집기</b> — 노드 연결로 결재 흐름 구성</div>
+      <div class="cap"><b>워크플로 편집기</b> — 노드 연결로 결재 흐름 구성</div>
     </div>
   </div>
   <div class="foot"><span>이유경 · Portfolio</span><span>3</span></div>
@@ -241,7 +243,6 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 <!-- 5. ITSM AI + 설계 결정 -->
 <section class="slide">
   <div class="band"><p class="eyebrow"><b>Project 01</b>동화기업(주)</p><div class="t">ITSM — AI 기능 및 설계 의사결정</div></div>
-  <div class="main">
   <div class="cols">
     <div>
       <div class="block"><h3>AI 기능 7종 (Bedrock + RAG)</h3>
@@ -249,21 +250,22 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
           <li><b>요청 자가 해결</b> — 티켓 생성 전 AI 응대. 유사 티켓 본문뿐 아니라 <b>해결에 이른 처리 과정의 대화까지 분석</b>해 해결법 제시</li>
           <li><b>요청서 점검</b> — 한 번의 실행으로 시스템·모듈·워크플로 추천, 필수 정보 누락 확인, 작성 내용 정리</li>
           <li>대화 기반 티켓 생성 · 유사 티켓 추천 · 핸드오프 브리핑 · 요건 분석 초안 · 코멘트 초안</li>
-          <li>IT 요청 범위 밖 입력은 응답하지 않도록 <b>프롬프트 가드레일</b>. 유사 티켓 추천은 저장 임베딩 재사용으로 <b>추가 LLM 호출 0회</b></li>
+          <li>IT 요청 범위 밖 입력은 응답하지 않도록 <b>프롬프트 가드레일</b> 적용</li>
+        </ul>
+      </div>
+      <div class="block"><h3>설계 의사결정 — 협업 구조</h3>
+        <ul class="list">
+          <li>초기 모델(한 티켓 안에 여러 작업 단위)이 <b>상태 불일치 결함의 원인</b>임을 구현·검증 중 확인</li>
+          <li><b>'협업 = 독립 워크플로를 갖는 자식 티켓'</b> 모델로 재설계. 중복 테이블 병합, 채번 동시성 문제 차단</li>
         </ul>
       </div>
     </div>
-    <div>
-      <div class="block"><h3>핵심 설계 의사결정 — 협업 구조</h3>
-        <ul class="list">
-          <li>초기 모델(한 티켓 안에 여러 작업 단위)이 <b>복잡도와 상태 불일치 결함의 원인</b>임을 구현·검증 중 확인</li>
-          <li><b>'협업 = 독립 워크플로를 갖는 자식 티켓'</b> 모델로 재설계. 중복 테이블 병합, 채번 동시성 문제 차단</li>
-          <li>데이터 모델·화면 흐름 단순화 → 반복 결함의 원인을 구조적으로 제거, 기능 확장 비용 감소</li>
-        </ul>
-      </div>
-      <div class="hi two">
+    <div class="vis">
+      <div class="hi stackv">
+        <div><b>LLM 호출 0회</b><span>유사 티켓 추천은 저장 임베딩 재사용</span></div>
         <div><b>단일 티켓 흐름</b><span>접수→결재→처리→종결·감사, 상태 변경 전체 자동 증적</span></div>
-        <div><b>티켓 유입 감소 구조</b><span>단순 문의를 대화 단계에서 해소</span></div>
+        <div><b>티켓 유입 감소</b><span>단순 문의를 대화 단계에서 해소</span></div>
+        <div><b>결함 원인 구조적 제거</b><span>데이터 모델·화면 흐름 단순화, 기능 확장 비용 감소</span></div>
       </div>
     </div>
   </div>
@@ -274,19 +276,22 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 <!-- 6. ITSM 트러블슈팅 -->
 <section class="slide">
   <div class="band"><p class="eyebrow"><b>Project 01</b>동화기업(주)</p><div class="t">ITSM — 트러블슈팅: 유사도 정렬로 인한 웹/앱 오분류</div></div>
-  <div class="main">
   <div class="ts">
-    <div class="p">
-      <div class="lbl">문제</div>
-      <p>앱·모바일 언급이 없는 웹 요청을 AI가 <b>모바일 앱 모듈로 분류</b>. 두 모듈은 담당자가 달라 그대로 접수되면 웹 요청이 앱 팀으로 넘어가는 상황</p>
-      <div class="cause"><b>원인</b>후보 목록이 과거 유사 티켓 순으로 정렬되는데, <b>유사도 정렬은 건수를 세지 않아</b> 문장이 거의 같은 앱 티켓 1건이 몇 배 많은 웹 티켓을 이기고 1순위 차지. 실호출 로그가 아닌 저장 임베딩으로 재현해 확인</div>
-      <p style="margin-top:5mm;font-size:10pt" class="muted">+ 리치 텍스트 마크업으로 인한 RAG 품질 저하 → 저장·검색 시점 동일 정규화 파이프라인으로 해소</p>
+    <div>
+      <div class="block"><h3>문제</h3>
+        <p>앱·모바일 언급이 없는 웹 요청을 AI가 <b>모바일 앱 모듈로 분류</b>. 두 모듈은 담당자가 달라 그대로 접수되면 웹 요청이 앱 팀으로 넘어가는 상황</p>
+        <div class="cause"><b>원인</b>후보 목록이 과거 유사 티켓 순으로 정렬되는데, <b>유사도 정렬은 건수를 세지 않아</b> 문장이 거의 같은 앱 티켓 1건이 몇 배 많은 웹 티켓을 이기고 1순위 차지. 실호출 로그가 아닌 저장 임베딩으로 재현해 확인</div>
+        <p class="muted" style="font-size:11pt;margin-top:3mm">+ 리치 텍스트 마크업으로 인한 RAG 품질 저하 → 저장·검색 시점 동일 정규화 파이프라인으로 해소</p>
+      </div>
+      <div class="block"><h3>해결</h3>
+        <div class="step"><span class="n">1</span><div><b>웹/앱 판정을 고정 목록으로 이동</b><p>마스터 데이터에서 모바일을 시스템→모듈로 조정. 순서가 흔들리는 유사도 목록에서 판정 제거 (스키마 변경·재임베딩 불필요)</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>판단 기준 부여</b><p>"요청문에 앱·모바일 언급이 없으면 모바일을 선택하지 않는다". ①이 기울던 힘을 없애고 ②가 기준을 주는 한 세트</p></div></div>
+      </div>
     </div>
-    <div class="s">
-      <div class="lbl">해결</div>
-      <div class="step"><span class="n">1</span><div><b>웹/앱 판정을 고정 목록으로 이동</b><p>마스터 데이터에서 모바일을 시스템→모듈로 조정. 순서가 흔들리는 유사도 목록에서 판정 제거 (스키마 변경·재임베딩 불필요)</p></div></div>
-      <div class="step"><span class="n">2</span><div><b>판단 기준 부여</b><p>"요청문에 앱·모바일 언급이 없으면 모바일을 선택하지 않는다". ①이 기울던 힘을 없애고 ②가 기준을 주는 한 세트</p></div></div>
-      <div class="outcome"><span class="lbl">결과</span><span class="big">오분류 재발 차단</span><span class="note">스키마 변경·재임베딩 없이 해결</span></div>
+    <div class="vis">
+      <div class="hi stackv">
+        <div><b>오분류 재발 차단</b><span>스키마 변경·재임베딩 없이 해결</span></div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>이유경 · Portfolio</span><span>6</span></div>
@@ -312,9 +317,10 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
         </ul>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;min-height:0;gap:4mm">
-      <div class="hero-shot" style="flex:1"><img src="images/screenshots/argus-dashboard.png" alt=""></div>
-      <div class="hi two" style="margin-top:0;gap:4mm">
+    <div class="vis">
+      <div class="hero-shot"><img src="images/screenshots/argus-dashboard.png" alt=""></div>
+      <div class="cap"><b>실시간 대시보드</b> — 활성·블로킹 세션, 버퍼 캐시 히트율 5초 갱신</div>
+      <div class="hi two" style="margin-top:0;gap:5mm">
         <div><b>480만 원</b><span>연간 절감 (APM 비용의 67%)</span></div>
         <div><b>MTTR 단축</b><span>알림→종료 일원화, 모바일 즉시 조치</span></div>
       </div>
@@ -361,7 +367,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
       </div>
       <div class="chips"><span class="chip">Java 21</span><span class="chip">Spring Boot 3.5</span><span class="chip">JPA · MyBatis</span><span class="chip">MySQL 8.0</span><span class="chip">Azure AD · OAuth2 · JWT</span><span class="chip">AWS S3 · SNS</span><span class="chip">MS Graph API</span></div>
     </div>
-    <div>
+    <div class="vis">
       <div class="hi stackv" style="gap:3mm">
         <div><b>3개 중 2개 사이트 정식 오픈</b><span>동화그룹 홈페이지 · 컬처빌리지 실서비스 운영 중</span></div>
         <div><b>착수 약 4주 만에 초기 버전</b><span>프론트엔드 개발·현업 검수가 지연 없이 진행되도록 뒷받침</span></div>
@@ -376,19 +382,23 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
 <!-- 10. 대외 서비스 트러블슈팅 -->
 <section class="slide">
   <div class="band"><p class="eyebrow"><b>Project 03</b>동화기업(주)</p><div class="t">대외 서비스 — 트러블슈팅: 이중화 환경의 Azure AD 인증 실패</div></div>
-  <div class="main">
   <div class="ts">
-    <div class="p">
-      <div class="lbl">문제</div>
-      <p>서버 이중화 환경에서 Azure AD 로그인 시 간헐적 <span class="mono">state</span> 불일치 에러로 인증 실패</p>
-      <div class="cause"><b>원인 규명</b><span class="mono">state</span> 값이 인증을 시작한 인스턴스 메모리에만 존재. Azure AD를 거쳐 돌아온 콜백이 다른 인스턴스로 라우팅되면 검증할 값이 없어 실패</div>
+    <div>
+      <div class="block"><h3>문제</h3>
+        <p>서버 이중화 환경에서 Azure AD 로그인 시 간헐적 <span class="mono">state</span> 불일치 에러로 인증 실패</p>
+        <div class="cause"><b>원인</b><span class="mono">state</span> 값이 인증을 시작한 인스턴스 메모리에만 존재. Azure AD를 거쳐 돌아온 콜백이 다른 인스턴스로 라우팅되면 검증할 값이 없어 실패</div>
+        
+      </div>
+      <div class="block"><h3>해결</h3>
+        <div class="step"><span class="n">1</span><div><b>판단</b><p>정석은 Redis 도입 또는 state의 서명 쿠키 전환. 그러나 어피니티가 필요한 구간은 <b>리다이렉트~콜백 사이 수 초</b>뿐</p></div></div>
+        <div class="step"><span class="n">2</span><div><b>ALB 세션 어피니티 적용</b><p>근거와 함께 인프라팀에 요청. 추가 인프라 비용 없이 해소</p></div></div>
+        <div class="step"><span class="n">3</span><div><b>한계 인식</b><p>배포·인스턴스 교체 시 진행 중인 인증은 재시도 필요 → 인증 요청 저장소의 쿠키 기반 전환을 후속 개선안으로</p></div></div>
+      </div>
     </div>
-    <div class="s">
-      <div class="lbl">해결</div>
-      <div class="step"><span class="n">1</span><div><b>판단</b><p>정석은 Redis 도입 또는 state의 서명 쿠키 전환. 그러나 어피니티가 필요한 구간은 <b>리다이렉트~콜백 사이 수 초</b>뿐</p></div></div>
-      <div class="step"><span class="n">2</span><div><b>ALB 세션 어피니티 적용</b><p>근거와 함께 인프라팀에 요청. 추가 인프라 비용 없이 해소</p></div></div>
-      <div class="step"><span class="n">3</span><div><b>한계 인식</b><p>배포·인스턴스 교체 시 진행 중인 인증은 재시도 필요 → 인증 요청 저장소의 쿠키 기반 전환을 후속 개선안으로</p></div></div>
-      <div class="outcome"><span class="lbl">결과</span><span class="big">추가 인프라 비용 없이 인증 실패 해소</span></div>
+    <div class="vis">
+      <div class="hi stackv">
+        <div><b>추가 인프라 비용 없이 해소</b><span>인증 실패 재발 없음</span></div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>이유경 · Portfolio</span><span>10</span></div>
@@ -402,20 +412,22 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
   <div class="meta"><span><b>팀</b>단독 (AS-IS 분석 · TO-BE 설계 · 개발)</span></div></div>
   <div class="main">
   
-  <div class="cols" style="grid-template-columns:1.6fr 1fr;gap:12mm;margin-top:2mm">
-    <div style="display:flex;flex-direction:column;gap:5mm;min-height:0">
-      <figure class="shot" style="flex:1"><div class="img"><img src="images/screenshots/onboarding-asis.svg" alt=""></div><figcaption><b>AS-IS</b> — 담당자별 개별 요청·수기 DB 입력, 계정 생성까지 2일</figcaption></figure>
-      <figure class="shot" style="flex:1"><div class="img"><img src="images/screenshots/onboarding-tobe.svg" alt=""></div><figcaption><b>TO-BE</b> — 전 구간 자동 연동·자동 알림, 계정 생성까지 1일</figcaption></figure>
+  <div class="cols">
+    <div>
+      <div class="block"><h3>배경 · 수행</h3>
+        <ul class="list">
+          <li><b>배경</b> — 기존 자동 연동은 당일 입사자만 처리. 입사 예정자는 운영 데이터 수동 개입, 발령 담당자가 시스템별로 개별 요청</li>
+          <li><b>선등록 시나리오 확장</b> — SAP 인사 정보로 입사 예정자 사전 연동, 운영 데이터 직접 개입 제거</li>
+          <li><b>자동 알림·검증</b> — 선등록 감지 시 관련 부서(OA, M365) 자동 알림, 유효성 검사로 오류 차단</li>
+        </ul>
+      </div>
     </div>
-    <div style="display:flex;flex-direction:column">
-      <ul class="list">
-        <li><b>배경</b> — 기존 자동 연동은 당일 입사자만 처리. 입사 예정자는 운영 데이터 수동 개입, 발령 담당자가 시스템별로 개별 요청</li>
-        <li><b>선등록 시나리오 확장</b> — SAP 인사 정보로 입사 예정자 사전 연동, 운영 데이터 직접 개입 제거</li>
-        <li><b>자동 알림·검증</b> — 선등록 감지 시 관련 부서(OA, M365) 자동 알림, 유효성 검사로 오류 차단</li>
-      </ul>
-      <div class="hi stackv" style="gap:3mm;margin-top:auto">
+    <div class="vis">
+      <figure class="shot" style="flex:1"><div class="img"><img src="images/screenshots/onboarding-asis.svg" alt=""></div><figcaption><b>AS-IS</b> — 개별 요청·수기 입력, 2일</figcaption></figure>
+      <figure class="shot" style="flex:1"><div class="img"><img src="images/screenshots/onboarding-tobe.svg" alt=""></div><figcaption><b>TO-BE</b> — 자동 연동·자동 알림, 1일</figcaption></figure>
+      <div class="hi two" style="margin-top:0;gap:5mm">
         <div><b>2일 → 1일</b><span>계정 생성 리드타임</span></div>
-        <div><b>56분 → 32분</b><span>담당자 업무 시간 43% 절감, 전체 처리 시간 약 50% 단축</span></div>
+        <div><b>56분 → 32분</b><span>담당자 업무 시간 43% 절감</span></div>
       </div>
     </div>
   </div>
@@ -430,25 +442,27 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
   <div class="main">
   <div class="cols">
     <div>
-      <div class="block"><h3>배치 시스템 독립화 · 프로시저 전환 &nbsp;<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">2025.01 ~ 06 · 2명</span></h3>
+      <div class="block"><h3>배치 시스템 독립화 · 프로시저 전환 &nbsp;<span class="muted" style="text-transform:none;letter-spacing:0;font-family:inherit">2025.01 ~ 06 · 2명</span></h3>
         <ul class="list tight">
           <li>배치가 운영 서비스와 같은 런타임 → 배치 장애가 서비스 전체로 전이, 프로시저 로직은 디버깅·형상 관리 불가</li>
           <li><b>런타임·배포 분리</b> — 배치 전용 환경 격리, 독립 배포·롤백</li>
-          <li><b>코드 기반 현대화</b> — 프로시저를 Spring Batch Job/Step으로 재구성, Spring 4.1.6 → Spring Boot</li>
-          <li><b>모니터링 페이지</b> — 실행 이력·성공/실패·소요 시간, 수동 재실행. 자동완성 데이터 Redis 적재 Job</li>
+          <li><b>코드 기반 현대화</b> — 프로시저를 Spring Batch Job/Step으로 재구성, Spring 4.1.6 → Spring Boot. 실행 이력·재실행 모니터링 페이지</li>
         </ul>
-        <div class="hi two" style="margin-top:4mm"><div><b>장애 전파 차단</b><span>배치 부하로 인한 운영 API 지연 제거</span></div><div><b>코드 레벨 디버깅</b><span>장애 대응 속도·생산성 향상</span></div></div>
+      </div>
+      <div class="block"><h3>서버리스 공통 인증 · Failover &nbsp;<span class="muted" style="text-transform:none;letter-spacing:0;font-family:inherit">2024.01 ~ 09 · API 2명 / 적용 단독</span></h3>
+        <ul class="list tight">
+          <li>M365 MFA 전환 — 단, 외부 IDP 장애 시 전 직원 로그인 불가라는 <b>단일 장애점</b></li>
+          <li><b>Failover 인증</b> — Lambda 기반 백업 인증, M365 장애 시 즉시 우회하도록 각 업무 시스템에 적용</li>
+          <li><b>공통 인증 API</b> — 계정 잠금·비밀번호 정책 API, 해시+Salt+Key Stretching. 인사 연동으로 계정 생성·회수 자동화</li>
+        </ul>
       </div>
     </div>
-    <div>
-      <div class="block"><h3>서버리스 공통 인증 · Failover &nbsp;<span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">2024.01 ~ 09 · API 2명 / 적용 단독</span></h3>
-        <ul class="list tight">
-          <li>ID/PW 단일 인증 취약점 대응으로 M365 MFA 전환 — 단, 외부 IDP 장애 시 전 직원 로그인 불가라는 <b>단일 장애점</b></li>
-          <li><b>Failover 인증</b> — Lambda 기반 백업 인증, M365 장애 시 즉시 우회하도록 각 업무 시스템에 적용</li>
-          <li><b>공통 인증 API</b> — 계정 잠금·비밀번호 정책을 API로 제공, 해시+Salt+Key Stretching</li>
-          <li><b>계정 라이프사이클 자동화</b> — 인사 연동으로 입사자 생성·퇴사자 즉시 회수</li>
-        </ul>
-        <div class="hi two" style="margin-top:4mm"><div><b>로그인 중단 리스크 제거</b><span>외부 IDP 장애 시에도 우회 가능</span></div><div><b>계정 관리 100% 자동화</b><span>퇴사자 권한 잔존 리스크 해소</span></div></div>
+    <div class="vis">
+      <div class="hi stackv">
+        <div><b>장애 전파 차단</b><span>배치 부하로 인한 운영 API 지연 제거</span></div>
+        <div><b>코드 레벨 디버깅</b><span>장애 대응 속도·생산성 향상</span></div>
+        <div><b>로그인 중단 리스크 제거</b><span>외부 IDP 장애 시에도 우회 가능</span></div>
+        <div><b>계정 관리 100% 자동화</b><span>퇴사자 권한 잔존 리스크 해소</span></div>
       </div>
     </div>
   </div>
@@ -462,7 +476,7 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
   <p class="impact">연간 300건 이상 요청 처리 · 반복 요청의 구조적 제거</p>
   <div class="meta"><span><b>담당</b>단독 (전담 기획자 없음)</span></div></div>
   <div class="main">
-    <div class="cols w40" style="margin-top:4mm">
+    <div class="cols">
     <div>
       <div class="block"><h3>운영 대응</h3>
         <ul class="list tight">
@@ -471,8 +485,6 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
           <li><b>ITGC 감사·자동화</b> — 권한·증적 대응, 반복 요청의 관리자 CMS·스케줄링 전환</li>
         </ul>
       </div>
-    </div>
-    <div>
       <div class="block"><h3>주요 개발 건</h3>
         <ul class="list tight">
           <li><b>결재문서 링크 보안 강화</b> — 쿼리스트링으로 권한 검증을 우회하던 외부 전달 링크를 난수 ID 매핑으로. 유효기간 7일, 만료 링크 자동 삭제 배치</li>
@@ -480,6 +492,13 @@ table.perf .old { color:var(--faint); text-decoration:line-through; margin-right
           <li><b>웍스 AI 인사정보 연동</b> — 사용자·부서 정보 일 배치 자동 연동, 계열사 7곳</li>
           <li>전자결재 반응형 웹뷰 · 사내 공용 SMS 발송 API · 회의실 예약 M365 캘린더 연동 · 모바일 조직도 API</li>
         </ul>
+      </div>
+    </div>
+    <div class="vis">
+      <div class="hi stackv">
+        <div><b>2,500명</b><span>그룹웨어·전자결재·법무·IT 서비스 단독 담당</span></div>
+        <div><b>연 300건+</b><span>현업 요청 처리, 전담 기획자 없이 요구사항 구조화</span></div>
+        <div><b>계열사 7곳</b><span>웍스 AI 인사정보 자동 연동</span></div>
       </div>
     </div>
   </div>

@@ -322,6 +322,7 @@
 			background: var(--surface); padding: 20px;
 		}
 		.panel + .panel { margin-top: 18px; }
+		.proj-grid + .panel { margin-top: 18px; }
 		.panel-label {
 			display: flex; align-items: center; gap: 8px;
 			font-weight: 700; font-size: var(--fs-body); margin-bottom: 14px;
@@ -336,7 +337,13 @@
 			padding: 12px 14px;
 		}
 		.detail-item + .detail-item { margin-top: 10px; }
+		.panel { counter-reset: ditem; }
 		.detail-item b { display: block; font-size: var(--fs-small); margin-bottom: 3px; }
+		.detail-item > b::before {
+			counter-increment: ditem;
+			content: counter(ditem) '. ';
+			font-family: var(--mono); font-weight: 500; color: var(--faint);
+		}
 		.detail-item p { color: var(--muted); font-size: var(--fs-small); line-height: 1.65; }
 		.detail-item ul { margin: 4px 0 0 16px; color: var(--muted); font-size: var(--fs-small); line-height: 1.65; }
 		.detail-item ul li { margin-bottom: 4px; }
@@ -428,6 +435,7 @@
 		}
 		.drawer-body .panel + .panel { margin-top: 30px; }
 		.drawer-body .panel + .proj-grid { margin-top: 30px; }
+		.drawer-body .proj-grid + .panel { margin-top: 30px; }
 		.drawer-body .shot { border: 1px solid var(--border); border-radius: 10px; }
 		.drawer-body .panel-label {
 			font-size: var(--fs-lead); margin-bottom: 14px;
@@ -531,6 +539,17 @@
 			display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 			gap: 18px 16px; align-items: start;
 		}
+		/* 기술 상세 본문에 증거로 끼워넣는 화면 — 주장 바로 옆에 둔다 */
+		.detail-shots {
+			display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+			justify-content: start;
+			gap: 10px; margin: 10px 0 2px;
+		}
+		.detail-shots .shot { border-radius: 8px; }
+		.detail-shots .shot-bar { padding: 6px 9px; }
+		.detail-shots .shot-bar span { width: 7px; height: 7px; }
+		.detail-shots .shot figcaption { padding: 7px 10px; font-size: var(--fs-caption); }
+
 		/* 22장을 기능 단위로 묶는 소제목 */
 		.shots-group {
 			grid-column: 1 / -1;
@@ -941,6 +960,7 @@
 			}
 			.panel + .panel { margin-top: 10mm; }
 			.panel + .proj-grid { margin-top: 10mm; }
+			.proj-grid + .panel { margin-top: 10mm; }
 			.panel-label {
 				font-size: 11.5pt; padding-bottom: 2mm; margin-bottom: 5mm;
 				border-bottom: 1px solid var(--border-soft);
@@ -1005,6 +1025,8 @@
 			.shot img { aspect-ratio: auto; height: auto; max-height: 63mm; object-fit: contain; background: #fff; }
 			.shot.tall img { aspect-ratio: auto; max-height: 78mm; }
 			.shots-group { grid-column: 1 / -1; break-after: avoid; margin: 4mm 0 0; font-size: 9.5pt; font-weight: 700; }
+			.detail-shots { grid-template-columns: repeat(2, 1fr); gap: 4mm; break-inside: avoid; }
+			.detail-shots .shot img { max-height: 42mm; }
 			.shots-group::after { content: none; }
 			.shot figcaption { font-size: 9pt; padding: 3mm 4mm; line-height: 1.5; }
 
@@ -1210,129 +1232,7 @@
 					<details class="proj-details">
 						<summary>상세 보기</summary>
 						<div class="proj-body">
-							<div class="panel">
-								<div class="panel-label">화면 미리보기</div>
-								<p class="shots-note">* 사내 정보 보호를 위해 데모 데이터·가명 처리된 화면입니다. 총 22개 화면이며, 클릭하면 크게 볼 수 있습니다.</p>
-								<div class="shots">
-									<h4 class="shots-group">워크플로 엔진 <span class="n">2</span></h4>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-workflow-editor.png" alt="ITSM 워크플로 노드 편집기 화면" loading="lazy">
-										<figcaption>워크플로 편집기 — 코드 수정 없이 노드 연결로 결재 흐름 구성</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-admin-workflows.png" alt="ITSM 워크플로 목록 관리 화면" loading="lazy">
-										<figcaption>워크플로 관리 — 티켓 유형별 결재 흐름 등록·복제·활성화</figcaption>
-									</figure>
-									<h4 class="shots-group">AI 기능 <span class="n">2</span></h4>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-ai-similar.png" alt="ITSM AI 유사 티켓 추천 화면" loading="lazy">
-										<figcaption>AI 도우미 — pgvector 유사도 기반 유사 티켓 추천 (유사도·과거 처리 내역 동시 노출)</figcaption>
-									</figure>
-									<figure class="shot tall">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-ai-request-review.png" alt="ITSM AI 요청서 점검 결과 패널" loading="lazy">
-										<figcaption>AI 요청서 점검 — 자가 해결 절차·분류·워크플로 추천과 누락 정보 지적</figcaption>
-									</figure>
-									<h4 class="shots-group">티켓 처리 <span class="n">7</span></h4>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-request.png" alt="ITSM 요청 접수 화면" loading="lazy">
-										<figcaption>요청 접수 — 좌측 요청서 폼과 우측 AI 점검 패널 2단 구성</figcaption>
-									</figure>
-									<figure class="shot tall">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-ticket-detail.png" alt="ITSM 티켓 상세 화면" loading="lazy">
-										<figcaption>티켓 상세 — 요청 상세·처리 내역·담당자·커뮤니케이션·변경 이력</figcaption>
-									</figure>
-									<figure class="shot tall">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-ticket-detail-parts.png" alt="ITSM 티켓 상세 구성요소 모음" loading="lazy">
-										<figcaption>티켓 상세 구성요소 — 담당자 액션·상태 타임라인·커뮤니케이션·첨부 갤러리</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-dashboard.png" alt="ITSM 관리자 대시보드 화면" loading="lazy">
-										<figcaption>MY 대시보드 — 역할별 맞춤 위젯 (관리자용)</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-ticket-list.png" alt="ITSM 전사 티켓 목록 화면" loading="lazy">
-										<figcaption>티켓 목록 — 전사 314건, 팀·상태·우선순위 필터와 엑셀 내보내기</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-workboard.png" alt="ITSM 워크보드 칸반 화면" loading="lazy">
-										<figcaption>워크보드 — 시스템·우선순위 필터 기반 칸반, 드래그로 상태 변경</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-backlog.png" alt="ITSM 백로그 화면" loading="lazy">
-										<figcaption>백로그 — 미배정 공용 풀과 검토 중 티켓을 드래그로 이동</figcaption>
-									</figure>
-									<h4 class="shots-group">멀티채널 알림 <span class="n">2</span></h4>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-notifications.png" alt="ITSM 웹 알림 센터 화면" loading="lazy">
-										<figcaption>알림 센터 — 유형별 알림과 인라인 승인 액션, 시간대별 그룹</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-notification-settings.png" alt="ITSM 알림 채널 설정 화면" loading="lazy">
-										<figcaption>알림 설정 — 웹·Teams·앱 푸시 채널을 알림 유형별로 개별 제어</figcaption>
-									</figure>
-									<h4 class="shots-group">감사 · 정책 <span class="n">4</span></h4>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-itgc.png" alt="ITSM 감사로그 변경이력 조회 화면" loading="lazy">
-										<figcaption>ITGC 감사로그 — 티켓별 변경 이력을 시간순 조회·Excel/PDF 내보내기</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-action-logs.png" alt="ITSM 행동 로그 화면" loading="lazy">
-										<figcaption>행동 로그 — 사용자·API 단위 요청 추적 (관리자 전용)</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-admin-policies.png" alt="ITSM IT 운영정책 관리 화면" loading="lazy">
-										<figcaption>IT 운영정책 관리 — 정책 개정 등록·회수와 사업장별 카테고리 관리</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-policies.png" alt="ITSM IT 운영정책 열람 화면" loading="lazy">
-										<figcaption>IT 운영정책 — 사용자용 정책 열람 (전문·개정 이력)</figcaption>
-									</figure>
-									<h4 class="shots-group">관리자 기능 <span class="n">5</span></h4>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-hr-sync.png" alt="ITSM 인사 동기화 화면" loading="lazy">
-										<figcaption>인사 동기화 — 그룹웨어 인사 스냅샷을 스케줄·수동으로 반영, 실행 이력 집계</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-partners.png" alt="ITSM 협력사 권한 관리 화면" loading="lazy">
-										<figcaption>협력사 권한 — 협력사 직원 대상 IT 담당 역할 부여·해제 (ITGC 통제)</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-category-masters.png" alt="ITSM 시스템·모듈·담당 관리 화면" loading="lazy">
-										<figcaption>시스템·모듈·담당 — 티켓 분류 체계와 1·2·3차 담당자 배정 규칙</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-system-owners.png" alt="ITSM 모듈담당자 안내 화면" loading="lazy">
-										<figcaption>모듈담당자 — 사용자용 담당자 조회 (시스템 19개·모듈 58개)</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/itsm-software.png" alt="ITSM 소프트웨어 다운로드 화면" loading="lazy">
-										<figcaption>소프트웨어 다운로드 — 사내 표준 소프트웨어 버전·배포 관리</figcaption>
-									</figure>
-								</div>
-							</div>
-							<div class="proj-grid">
+														<div class="proj-grid">
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
@@ -1346,6 +1246,13 @@
 												<li>워크플로를 노드 연결 방식으로 구현 — <strong>코드 수정 없이 관리자 화면에서 결재 흐름 구성</strong></li>
 												<li>담당자 추가 시 독립 워크플로를 갖는 자식 티켓을 생성해 협업 처리</li>
 											</ul>
+											<div class="detail-shots">
+<figure class="shot">
+											<div class="shot-bar"><span></span><span></span><span></span></div>
+											<img src="images/screenshots/itsm-workflow-editor.png" alt="ITSM 워크플로 노드 편집기 화면" loading="lazy">
+											<figcaption>워크플로 편집기 — 코드 수정 없이 노드 연결로 결재 흐름 구성</figcaption>
+											</figure>
+											</div>
 										</div>
 										<div class="detail-item">
 											<b>AI 기능 (Bedrock + RAG)</b>
@@ -1355,6 +1262,18 @@
 												<li><strong>대화 기반 티켓 생성</strong> — 자가 해결이 어려운 요청은 대화 내용을 요청서로 구성해 접수</li>
 												<li>요청서 점검 · 유사 티켓 추천 · 핸드오프 브리핑 · 요건 분석 초안 · 코멘트 초안</li>
 											</ul>
+											<div class="detail-shots">
+<figure class="shot">
+											<div class="shot-bar"><span></span><span></span><span></span></div>
+											<img src="images/screenshots/itsm-ai-similar.png" alt="ITSM AI 유사 티켓 추천 화면" loading="lazy">
+											<figcaption>AI 도우미 — pgvector 유사도 기반 유사 티켓 추천 (유사도·과거 처리 내역 동시 노출)</figcaption>
+											</figure>
+<figure class="shot tall">
+											<div class="shot-bar"><span></span><span></span><span></span></div>
+											<img src="images/screenshots/itsm-ai-request-review.png" alt="ITSM AI 요청서 점검 결과 패널" loading="lazy">
+											<figcaption>AI 요청서 점검 — 자가 해결 절차·분류·워크플로 추천과 누락 정보 지적</figcaption>
+											</figure>
+											</div>
 										</div>
 										<div class="detail-item">
 											<b>멀티채널 알림</b>
@@ -1362,6 +1281,13 @@
 												<li>웹 알림 센터(인라인 승인 액션), Teams 1:1 DM, 사내 모바일 앱 푸시</li>
 												<li>딥링크(Universal Links / App Links) 연동 — 알림에서 해당 티켓 화면으로 직접 진입. 앱 내 티켓 화면은 웹뷰로 구성해 별도 네이티브 개발 없이 웹과 동일 기능 제공</li>
 											</ul>
+											<div class="detail-shots">
+<figure class="shot">
+											<div class="shot-bar"><span></span><span></span><span></span></div>
+											<img src="images/screenshots/itsm-notifications.png" alt="ITSM 웹 알림 센터 화면" loading="lazy">
+											<figcaption>알림 센터 — 유형별 알림과 인라인 승인 액션, 시간대별 그룹</figcaption>
+											</figure>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -1424,6 +1350,105 @@
 											</div>
 										</div>
 									</div>
+								</div>
+							</div>
+							<div class="panel">
+								<div class="panel-label">화면 미리보기</div>
+								<p class="shots-note">* 사내 정보 보호를 위해 데모 데이터·가명 처리된 화면입니다. 위 기술 상세에 실은 4개를 포함해 총 22개이며, 클릭하면 크게 볼 수 있습니다.</p>
+								<div class="shots">
+									<h4 class="shots-group">사용자 화면 <span class="n">8</span></h4>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-request.png" alt="ITSM 요청 접수 화면" loading="lazy">
+										<figcaption>요청 접수 — 좌측 요청서 폼과 우측 AI 점검 패널 2단 구성</figcaption>
+									</figure>
+									<figure class="shot tall">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-ticket-detail.png" alt="ITSM 티켓 상세 화면" loading="lazy">
+										<figcaption>티켓 상세 — 요청 상세·처리 내역·담당자·커뮤니케이션·변경 이력</figcaption>
+									</figure>
+									<figure class="shot tall">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-ticket-detail-parts.png" alt="ITSM 티켓 상세 구성요소 모음" loading="lazy">
+										<figcaption>티켓 상세 구성요소 — 담당자 액션·상태 타임라인·커뮤니케이션·첨부 갤러리</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-dashboard.png" alt="ITSM 관리자 대시보드 화면" loading="lazy">
+										<figcaption>MY 대시보드 — 역할별 맞춤 위젯 (관리자용)</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-ticket-list.png" alt="ITSM 전사 티켓 목록 화면" loading="lazy">
+										<figcaption>티켓 목록 — 전사 314건, 팀·상태·우선순위 필터와 엑셀 내보내기</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-workboard.png" alt="ITSM 워크보드 칸반 화면" loading="lazy">
+										<figcaption>워크보드 — 시스템·우선순위 필터 기반 칸반, 드래그로 상태 변경</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-backlog.png" alt="ITSM 백로그 화면" loading="lazy">
+										<figcaption>백로그 — 미배정 공용 풀과 검토 중 티켓을 드래그로 이동</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-notification-settings.png" alt="ITSM 알림 채널 설정 화면" loading="lazy">
+										<figcaption>알림 설정 — 웹·Teams·앱 푸시 채널을 알림 유형별로 개별 제어</figcaption>
+									</figure>
+									<h4 class="shots-group">감사 · 정책 <span class="n">4</span></h4>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-itgc.png" alt="ITSM 감사로그 변경이력 조회 화면" loading="lazy">
+										<figcaption>ITGC 감사로그 — 티켓별 변경 이력을 시간순 조회·Excel/PDF 내보내기</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-action-logs.png" alt="ITSM 행동 로그 화면" loading="lazy">
+										<figcaption>행동 로그 — 사용자·API 단위 요청 추적 (관리자 전용)</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-admin-policies.png" alt="ITSM IT 운영정책 관리 화면" loading="lazy">
+										<figcaption>IT 운영정책 관리 — 정책 개정 등록·회수와 사업장별 카테고리 관리</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-policies.png" alt="ITSM IT 운영정책 열람 화면" loading="lazy">
+										<figcaption>IT 운영정책 — 사용자용 정책 열람 (전문·개정 이력)</figcaption>
+									</figure>
+									<h4 class="shots-group">관리자 기능 <span class="n">6</span></h4>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-admin-workflows.png" alt="ITSM 워크플로 목록 관리 화면" loading="lazy">
+										<figcaption>워크플로 관리 — 티켓 유형별 결재 흐름 등록·복제·활성화</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-hr-sync.png" alt="ITSM 인사 동기화 화면" loading="lazy">
+										<figcaption>인사 동기화 — 그룹웨어 인사 스냅샷을 스케줄·수동으로 반영, 실행 이력 집계</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-partners.png" alt="ITSM 협력사 권한 관리 화면" loading="lazy">
+										<figcaption>협력사 권한 — 협력사 직원 대상 IT 담당 역할 부여·해제 (ITGC 통제)</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-category-masters.png" alt="ITSM 시스템·모듈·담당 관리 화면" loading="lazy">
+										<figcaption>시스템·모듈·담당 — 티켓 분류 체계와 1·2·3차 담당자 배정 규칙</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-system-owners.png" alt="ITSM 모듈담당자 안내 화면" loading="lazy">
+										<figcaption>모듈담당자 — 사용자용 담당자 조회 (시스템 19개·모듈 58개)</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/itsm-software.png" alt="ITSM 소프트웨어 다운로드 화면" loading="lazy">
+										<figcaption>소프트웨어 다운로드 — 사내 표준 소프트웨어 버전·배포 관리</figcaption>
+									</figure>
 								</div>
 							</div>
 
@@ -1520,38 +1545,7 @@
 					<details class="proj-details">
 						<summary>상세 보기</summary>
 						<div class="proj-body">
-							<div class="panel">
-								<div class="panel-label">화면 미리보기</div>
-								<p class="shots-note">* 사내 정보 보호를 위해 호스트명·계정 등 식별 정보는 가명 처리한 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
-								<div class="shots">
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/argus-dashboard.png" alt="Argus 실시간 모니터링 대시보드" loading="lazy">
-										<figcaption>실시간 대시보드 — 활성·블로킹 세션과 버퍼 캐시 히트율을 5초 주기로 갱신</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/argus-blocking-chain.png" alt="Argus 블로킹 체인 화면" loading="lazy">
-										<figcaption>블로킹 체인 — Head Blocker와 피해 세션을 계층으로 표시하고 화면에서 즉시 종료</figcaption>
-									</figure>
-									<figure class="shot">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/argus-kill-session.png" alt="Argus 세션 종료 확인 모달" loading="lazy">
-										<figcaption>세션 종료 — 롤백 위험을 안내하고 확인 절차를 거쳐 실행</figcaption>
-									</figure>
-									<figure class="shot fit">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/argus-mobile-detail.png" alt="Argus 모바일 세션 상세 화면" loading="lazy">
-										<figcaption>세션 상세 — 실행 SQL과 영향도를 확인한 뒤 선택적으로 종료</figcaption>
-									</figure>
-									<figure class="shot fit">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/argus-mobile.png" alt="Argus 모바일 대시보드 화면" loading="lazy">
-										<figcaption>모바일 대응 — SMS 수신 후 현장에서 바로 현황 확인·조치</figcaption>
-									</figure>
-								</div>
-							</div>
-							<div class="proj-grid">
+														<div class="proj-grid">
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
@@ -1614,6 +1608,37 @@
 											</div>
 										</div>
 									</div>
+								</div>
+							</div>
+							<div class="panel">
+								<div class="panel-label">화면 미리보기</div>
+								<p class="shots-note">* 사내 정보 보호를 위해 호스트명·계정 등 식별 정보는 가명 처리한 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<div class="shots">
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-dashboard.png" alt="Argus 실시간 모니터링 대시보드" loading="lazy">
+										<figcaption>실시간 대시보드 — 활성·블로킹 세션과 버퍼 캐시 히트율을 5초 주기로 갱신</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-blocking-chain.png" alt="Argus 블로킹 체인 화면" loading="lazy">
+										<figcaption>블로킹 체인 — Head Blocker와 피해 세션을 계층으로 표시하고 화면에서 즉시 종료</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-kill-session.png" alt="Argus 세션 종료 확인 모달" loading="lazy">
+										<figcaption>세션 종료 — 롤백 위험을 안내하고 확인 절차를 거쳐 실행</figcaption>
+									</figure>
+									<figure class="shot fit">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-mobile-detail.png" alt="Argus 모바일 세션 상세 화면" loading="lazy">
+										<figcaption>세션 상세 — 실행 SQL과 영향도를 확인한 뒤 선택적으로 종료</figcaption>
+									</figure>
+									<figure class="shot fit">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/argus-mobile.png" alt="Argus 모바일 대시보드 화면" loading="lazy">
+										<figcaption>모바일 대응 — SMS 수신 후 현장에서 바로 현황 확인·조치</figcaption>
+									</figure>
 								</div>
 							</div>
 						</div>
@@ -1960,23 +1985,7 @@
 					<details class="proj-details">
 						<summary>상세 보기</summary>
 						<div class="proj-body">
-							<div class="panel">
-								<div class="panel-label">프로세스 다이어그램</div>
-								<p class="shots-note">* 개선 전/후 프로세스 비교 다이어그램입니다. 클릭하면 크게 볼 수 있습니다.</p>
-								<div class="shots">
-									<figure class="shot fit">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/onboarding-asis.svg" alt="개선 전 신규 입사자 계정 생성 프로세스 다이어그램" loading="lazy">
-										<figcaption>AS-IS — 담당자별 개별 요청·수기 DB 입력, 계정 생성까지 2일</figcaption>
-									</figure>
-									<figure class="shot fit">
-										<div class="shot-bar"><span></span><span></span><span></span></div>
-										<img src="images/screenshots/onboarding-tobe.svg" alt="개선 후 신규 입사자 계정 생성 프로세스 다이어그램" loading="lazy">
-										<figcaption>TO-BE — 전 구간 자동 연동·자동 알림, 계정 생성까지 1일</figcaption>
-									</figure>
-								</div>
-							</div>
-							<div class="proj-grid">
+														<div class="proj-grid">
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
@@ -2020,6 +2029,22 @@
 											</div>
 										</div>
 									</div>
+								</div>
+							</div>
+							<div class="panel">
+								<div class="panel-label">프로세스 다이어그램</div>
+								<p class="shots-note">* 개선 전/후 프로세스 비교 다이어그램입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<div class="shots">
+									<figure class="shot fit">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/onboarding-asis.svg" alt="개선 전 신규 입사자 계정 생성 프로세스 다이어그램" loading="lazy">
+										<figcaption>AS-IS — 담당자별 개별 요청·수기 DB 입력, 계정 생성까지 2일</figcaption>
+									</figure>
+									<figure class="shot fit">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/onboarding-tobe.svg" alt="개선 후 신규 입사자 계정 생성 프로세스 다이어그램" loading="lazy">
+										<figcaption>TO-BE — 전 구간 자동 연동·자동 알림, 계정 생성까지 1일</figcaption>
+									</figure>
 								</div>
 							</div>
 						</div>

@@ -636,7 +636,8 @@
 		}
 
 		/* ---------- Case Studies ---------- */
-		.case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: stretch; }
+		/* 사례가 4개라 3열이면 3+1 로 떨어져 마지막 줄이 빈다 — 2열로 2x2 (인쇄본과도 일치) */
+		.case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
 		.case-card {
 			border: 1px solid var(--border); border-radius: 12px;
 			background: var(--surface); padding: 24px;

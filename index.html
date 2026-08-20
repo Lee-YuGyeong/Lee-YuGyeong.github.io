@@ -702,11 +702,6 @@
 			background: var(--surface); padding: 20px;
 			display: flex; flex-direction: column; gap: 10px;
 		}
-		/* 대표 1건만 테두리를 두껍게 — 섹션에서 눈이 처음 닿는 지점을 고정한다 */
-		.side-card.is-lead {
-			border: 2px solid color-mix(in srgb, var(--blue) 42%, var(--border));
-			background: color-mix(in srgb, var(--blue) 4%, var(--surface));
-		}
 		.side-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 		.side-head h3 { font-size: var(--fs-lead); font-weight: 700; }
 		.side-head .date { color: var(--faint); font-family: var(--mono); font-size: var(--fs-caption); white-space: nowrap; }
@@ -717,7 +712,7 @@
 			font-family: var(--mono); font-size: var(--fs-caption); font-weight: 600;
 			padding: 2px 9px; border-radius: 5px; white-space: nowrap;
 		}
-		.badge-team { color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
+		.badge-team { color: var(--muted); background: color-mix(in srgb, var(--muted) 10%, transparent); }
 		.badge-wip { color: var(--orange); background: color-mix(in srgb, var(--orange) 13%, transparent); }
 
 		.side-card .desc { color: var(--muted); font-size: var(--fs-small); line-height: 1.65; }
@@ -1056,8 +1051,6 @@
 			.side-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm 9mm; align-items: start; }
 			.skill-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
 			.side-card, .skill-card { padding: 4mm; }
-			/* 화면의 2px 강조 테두리는 인쇄의 평면 규칙보다 특이도가 높아 따로 지운다 */
-			.side-card.is-lead { border: none; background: none; border-top: 1px solid var(--border-soft); }
 			.side-head { flex-direction: column; align-items: flex-start; gap: 1mm; }
 			.side-links { flex-direction: column; gap: 1mm; }
 			/* 배지는 알약 대신 대괄호 텍스트로 — 덱 전체가 상자를 걷어낸 톤이라 */
@@ -1769,6 +1762,33 @@
 								</div>
 							</div>
 
+							<div class="panel">
+								<div class="panel-label">화면 미리보기</div>
+								<p class="shots-note">* 사내 정보 보호를 위해 계정·담당자 정보를 가명 처리한 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<div class="shots">
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/dwsite-home.jpg" alt="동화그룹 홈페이지 메인 화면" loading="lazy">
+										<figcaption>동화그룹 홈페이지 — ASP 레거시를 Spring Boot로 전환해 정식 오픈한 대외 서비스</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/dwsite-cms-posts.png" alt="관리자 CMS 게시물 관리 화면" loading="lazy">
+										<figcaption>게시물 관리 — 전자공고·신문고 게시판을 담당자가 직접 등록·게시</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/dwsite-cms-admins.png" alt="관리자 CMS 관리자 등록 화면" loading="lazy">
+										<figcaption>관리자 등록 — 사용자 동기화로 계정을 가져와 ADMIN·MANAGER 권한 부여</figcaption>
+									</figure>
+									<figure class="shot">
+										<div class="shot-bar"><span></span><span></span><span></span></div>
+										<img src="images/screenshots/dwsite-cms-board-perm.png" alt="관리자 CMS 게시판 권한관리 모달" loading="lazy">
+										<figcaption>게시판 권한관리 — 게시판별 운영자를 지정해 인증·권한 분리</figcaption>
+									</figure>
+								</div>
+							</div>
+
 							<div class="ts">
 								<div class="panel-label">트러블슈팅</div>
 								<p class="ts-subject">분산 환경 내 Azure AD 인증 정합성 이슈 해결</p>
@@ -2320,7 +2340,7 @@
 
 				<div class="side-grid">
 
-					<div class="side-card is-lead">
+					<div class="side-card">
 						<div class="side-head">
 							<h3>사람인 척 · humanish</h3>
 							<span class="date">2026.07 – 2026.08.10</span>

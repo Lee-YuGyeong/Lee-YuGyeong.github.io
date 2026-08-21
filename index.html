@@ -635,6 +635,29 @@
 			.lb-next { right: 6px; }
 		}
 
+		/* ---------- Strong Points ---------- */
+		/* 4개라 개선 사례와 같은 2x2 — 카드 위 색 띠로 네 축을 구분한다 */
+		.sp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
+		.sp-card {
+			position: relative; overflow: hidden;
+			border: 1px solid var(--border); border-radius: 12px;
+			background: var(--surface); padding: 26px 24px 22px;
+			display: flex; flex-direction: column; gap: 10px;
+		}
+		.sp-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--sp-accent); }
+		.sp-card.green { --sp-accent: var(--green); }
+		.sp-card.blue { --sp-accent: var(--blue); }
+		.sp-card.purple { --sp-accent: var(--purple); }
+		.sp-card.orange { --sp-accent: var(--orange); }
+		.sp-label { font-family: var(--mono); font-size: var(--fs-caption); letter-spacing: .08em; color: var(--sp-accent); }
+		.sp-card h3 { font-size: var(--fs-lead); font-weight: 800; letter-spacing: -.02em; line-height: 1.45; }
+		.sp-lead { color: var(--muted); font-size: var(--fs-small); line-height: 1.75; }
+		/* 근거는 카드 아래에 고정 — 문장 길이가 달라도 카드끼리 바닥선이 맞는다 */
+		.sp-ev { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+		.sp-row { color: var(--muted); font-size: var(--fs-small); line-height: 1.7; }
+		.sp-row + .sp-row { margin-top: 7px; }
+		.sp-row b { font-family: var(--mono); font-weight: 700; color: var(--text); margin-right: 7px; }
+
 		/* ---------- Case Studies ---------- */
 		/* 사례가 4개라 3열이면 3+1 로 떨어져 마지막 줄이 빈다 — 2열로 2x2 (인쇄본과도 일치) */
 		.case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: stretch; }
@@ -804,12 +827,12 @@
 		/* ---------- Motion ---------- */
 		.reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .45s ease; }
 		.reveal.visible { opacity: 1; transform: none; }
-		.metric, .case-card, .side-card, .skill-card {
+		.metric, .sp-card, .case-card, .side-card, .skill-card {
 			border-color: transparent;
 			box-shadow: var(--card-shadow);
 			transition: opacity .55s ease, transform .25s ease, box-shadow .18s ease;
 		}
-		.case-card:hover, .side-card:hover, .skill-card:hover {
+		.sp-card:hover, .case-card:hover, .side-card:hover, .skill-card:hover {
 			transform: translateY(-3px);
 			box-shadow: var(--card-shadow-hover);
 		}
@@ -827,7 +850,7 @@
 
 		@media (max-width: 860px) {
 			.hero-grid { grid-template-columns: 1fr; gap: 36px; }
-			.proj-grid, .ts-grid, .case-grid { grid-template-columns: 1fr; }
+			.proj-grid, .ts-grid, .case-grid, .sp-grid { grid-template-columns: 1fr; }
 		}
 		@media (max-width: 640px) {
 			.proj-details summary { position: static; margin-top: 14px; padding: 0; }
@@ -932,7 +955,7 @@
 
 			/* ---------- 섹션 오프너 ---------- */
 			section { padding: 0 0 6mm; border-top: none; }
-			#projects, #case-studies, #skills, #side-projects, #education { break-before: page; }
+			#experience, #projects, #case-studies, #skills, #side-projects, #education { break-before: page; }
 			.sec-head {
 				margin-bottom: 5mm; padding-bottom: 2.5mm;
 				border-bottom: 1.2pt solid var(--text);
@@ -961,7 +984,7 @@
 			/* --- 상자를 걷어낸 평면 레이아웃: 구분은 여백·굵기·얇은 선으로만 --- */
 			.panel, .role-box, .detail-item, .outcome,
 			.ts-problem, .ts-solution, .ts .cause, .ts-outcome,
-			.case-card, .side-card, .skill-card, .metric, .key-result, .cert {
+			.sp-card, .case-card, .side-card, .skill-card, .metric, .key-result, .cert {
 				border: none; background: none; border-radius: 0; padding: 0; box-shadow: none;
 			}
 			.panel + .panel { margin-top: 10mm; }
@@ -989,9 +1012,19 @@
 			.ts-step .n { border-color: var(--border); }
 
 			/* 카드류는 위쪽 얇은 선으로만 구분 */
-			.case-card, .side-card, .skill-card {
+			.sp-card, .case-card, .side-card, .skill-card {
 				padding-top: 3.5mm; border-top: 1px solid var(--border-soft);
 			}
+			/* 상자를 걷어낸 덱이라 카드 위 색 띠도 뺀다 — 색 구분은 섹션 액센트 하나로 통일 */
+			.sp-card::before { content: none; }
+			.sp-label { color: var(--slide-accent); }
+			/* 강점 4장이 표지 다음 한 슬라이드에 딱 들어가도록 간격·글자만 조인다 */
+			.sp-card { gap: 2mm; }
+			.sp-card h3 { font-size: 12pt; }
+			.sp-lead { font-size: 10pt; }
+			.sp-row { font-size: 9.5pt; }
+			.sp-ev { padding-top: 2.5mm; }
+			#strengths .sec-desc { margin-bottom: 5mm; }
 			.key-result { margin-top: 3mm; padding-top: 2.5mm; border-top: 1px solid var(--border-soft); }
 			/* 취득일을 오른쪽에 맞춘 격자라 항목별 여백은 .cert-list 의 gap 이 담당 */
 			.cert { padding: 0; }
@@ -1013,7 +1046,7 @@
 			.shot figcaption { border-top: 1px solid var(--border-soft); }
 
 			/* 페이지를 넘길 때 쪼개지면 안 되는 단위 */
-			.case-card, .side-card, .skill-card, .job, .metric, .cert-block,
+			.sp-card, .case-card, .side-card, .skill-card, .job, .metric, .cert-block,
 			.detail-item, .outcome, .role-box, .ts-problem, .ts-solution,
 			.ts-outcome, .ts-step, .shot, .edu-item, .stack-group,
 			.side-note, .side-more { break-inside: avoid; }
@@ -1045,6 +1078,7 @@
 			.arch { font-size: 8pt; }
 
 			/* ---------- 나머지 섹션 ---------- */
+			.sp-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm 9mm; }
 			.case-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
 			.case-card { padding: 5mm; }
 			/* 펼친 카드는 이제 2건뿐 */
@@ -1095,6 +1129,7 @@
 				<span>Lee YuGyeong <span class="path">/ Portfolio</span></span>
 			</a>
 			<ul class="nav-links">
+				<li><a href="#strengths">강점</a></li>
 				<li><a href="#experience">경력</a></li>
 				<li><a href="#projects">프로젝트</a></li>
 				<li><a href="#case-studies">개선 사례</a></li>
@@ -1170,6 +1205,62 @@
 					<div class="metric purple">
 						<b>2,500명</b>
 						<span>그룹사 기간 시스템<br>End-to-End 운영</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="strengths">
+			<div class="container">
+				<div class="sec-head">
+					<h2>강점</h2>
+					<span class="caption">Strong Point</span>
+				</div>
+				<p class="sec-desc">아래 프로젝트와 개선 사례에서 반복해서 나타난 네 가지입니다.</p>
+
+				<div class="sp-grid">
+					<div class="sp-card green">
+						<p class="sp-label">01 · ROOT CAUSE</p>
+						<h3>반복되는 요청을 응대가 아니라 구조로 없앱니다</h3>
+						<p class="sp-lead">같은 요청이 다시 들어오면 처리 속도를 높이는 대신 요청이 생기는 지점을 봅니다. 운영에서 발견한 비효율을 그때그때 처리하고 넘기지 않고, 다시 발생하지 않는 구조로 되돌리는 것이 지금까지 해온 일의 공통점입니다.</p>
+						<div class="sp-ev">
+							<p class="sp-row"><b>연 300건+</b> 전담 기획자 없이 현업 요청을 처리하며, 반복 요청은 그 원인을 구조에서 제거</p>
+							<p class="sp-row"><b>50% 단축</b> 사람이 챙기던 온보딩 절차를 사전 연동·자동 알림으로 대체</p>
+							<p class="sp-row"><b>티켓 이전 단계</b> ITSM에 AI 자가 해결을 붙여 담당자에게 도달하는 티켓 자체를 축소</p>
+						</div>
+					</div>
+
+					<div class="sp-card blue">
+						<p class="sp-label">02 · BUILD vs BUY</p>
+						<h3>사는 것과 만드는 것을 비용으로 판단합니다</h3>
+						<p class="sp-lead">도구든 외주든 지불하는 만큼 쓰고 있는지를 먼저 따집니다. 필요한 기능만 골라 직접 만들 수 있어서, 고정비로 굳어 있던 항목을 다시 선택 가능한 결정으로 되돌립니다.</p>
+						<div class="sp-ev">
+							<p class="sp-row"><b>연 480만 원</b> 상용 APM에서 실제로 쓰던 DB Lock 모니터링만 선별해 내재화 (Argus)</p>
+							<p class="sp-row"><b>약 1억 원</b> ASP 레거시 3개 사이트를 외주 견적 대신 DDD 기반 Spring Boot로 직접 전환</p>
+							<p class="sp-row"><b>유지보수 독립</b> 관리자 기능까지 내재화해 외부 일정에 묶이지 않는 개선 주기 확보</p>
+						</div>
+					</div>
+
+					<div class="sp-card purple">
+						<p class="sp-label">03 · RESILIENCE</p>
+						<h3>멈추면 안 되는 시스템을 전제로 설계합니다</h3>
+						<p class="sp-lead">2,500명이 매일 쓰는 시스템에서 장애는 가능성이 아니라 언젠가 일어나는 일입니다. 무엇이 실패했을 때 업무가 어디까지 이어져야 하는지를 먼저 정하고 만듭니다.</p>
+						<div class="sp-ev">
+							<p class="sp-row"><b>Failover</b> M365 MFA 메인 인증에 Lambda 백업 인증을 붙여 IDP 장애 시 로그인 중단 리스크 제거</p>
+							<p class="sp-row"><b>장애 전파 차단</b> 모놀리스에 묶여 있던 배치 로직을 Spring Batch 독립 시스템으로 분리</p>
+							<p class="sp-row"><b>서비스 영향 0</b> 인덱스 재구성·대량 문서 전환을 트래픽이 적은 시간대와 분리된 테이블에서 수행</p>
+						</div>
+					</div>
+
+					<div class="sp-card orange">
+						<p class="sp-label">04 · END-TO-END</p>
+						<h3>요구사항 정의부터 운영까지 넘길 곳 없이 끝냅니다</h3>
+						<p class="sp-lead">기획·프론트엔드·백엔드·인프라·DB를 나눠 맡을 사람이 없는 조건에서 일해 왔습니다. 그래서 화면 하나를 고칠 때도 실행 계획과 운영 부하까지 같은 사람이 책임집니다.</p>
+						<div class="sp-ev">
+							<p class="sp-row"><b>전 구간</b> Java · Spring Boot / Nuxt · Vue / AWS(EC2 · Lambda · Bedrock) / MSSQL · PostgreSQL</p>
+							<p class="sp-row"><b>8.5s → 0.4s</b> 실행 계획을 직접 분석해 인덱스를 설계하는 것까지 담당 범위</p>
+							<p class="sp-row"><b>감사 대응</b> IT 감사(ITGC) 요건을 설계 단계에 반영해 이력 추적이 가능한 구조로 구현</p>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -2727,7 +2818,7 @@
 
 			// Scroll reveal
 			var targets = document.querySelectorAll(
-				'.metric, .sec-head, .sec-desc, .proj, .case-card, .job, .side-card, .side-more, .skill-card, .edu-item, .cert-block'
+				'.metric, .sec-head, .sec-desc, .sp-card, .proj, .case-card, .job, .side-card, .side-more, .skill-card, .edu-item, .cert-block'
 			);
 			if (!reduce && 'IntersectionObserver' in window) {
 				var io = new IntersectionObserver(function (entries) {

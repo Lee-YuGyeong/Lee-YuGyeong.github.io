@@ -1143,7 +1143,7 @@
 <span id="t-out">{
   <span class="t-key">"name"</span>: <span class="t-str">"Lee YuGyeong"</span>,
   <span class="t-key">"role"</span>: <span class="t-str">"Full-stack Engineer"</span>,
-  <span class="t-key">"experience"</span>: <span class="t-str">"4y 2m"</span>,
+  <span class="t-key">"experience"</span>: <span class="t-str">"4y 5m"</span>,
   <span class="t-key">"focus"</span>: [
     <span class="t-str">"Cloud-Native"</span>,
     <span class="t-str">"Security"</span>,
@@ -1166,8 +1166,8 @@
 						<span>입사자 계정 생성 자동화로<br>1인당 처리 시간 단축</span>
 					</div>
 					<div class="metric green">
-						<b>95% 개선</b>
-						<span>위임전결규정 조회 성능<br>(8.5s → 0.4s)</span>
+						<b>79% 단축</b>
+						<span>결재 화면 응답 시간<br>(5.13s → 1.10s)</span>
 					</div>
 					<div class="metric purple">
 						<b>2,500명</b>
@@ -1225,9 +1225,9 @@
 				<!-- Project 01 : ITSM (Dongwha IT Service) -->
 				<article class="proj">
 					<p class="eyebrow"><b>Project 01</b>동화기업(주) · 2026.04 ~ 진행 중</p>
-					<h3 class="proj-title">Dongwha IT Service — 사내 차세대 ITSM 구축</h3>
-					<p class="proj-sum">형상관리, 개발 서버 부재 상태의 기존 IT서비스를 재구축. 요청 접수부터 결재, 처리, 종결, 감사 이력까지 하나의 티켓으로 관리.</p>
-					<p class="proj-impact">3인 팀 중 기획, 화면 및 서버 개발, AI 기능 담당 · 개발 완료, 2027년 초 오픈 예정</p>
+					<h3 class="proj-title">차세대 ITSM 구축 및 AI 기능 도입</h3>
+					<p class="proj-sum">형상관리, 개발 서버 없이 운영되던 기존 IT서비스 재구축. 요청부터 처리, 감사 이력까지 티켓 하나로 관리.</p>
+					<p class="proj-impact">AI 기능 7종 · 담당 모듈 추천 정확도 약 90% · 2027년 초 오픈 예정</p>
 					<div class="proj-meta">
 						<span class="chip">Java 21</span>
 						<span class="chip">Spring Boot 4</span>
@@ -1360,7 +1360,7 @@
 							</div>
 							<div class="panel">
 								<div class="panel-label">화면 미리보기</div>
-								<p class="shots-note">* 사내 정보 보호를 위해 데모 데이터·가명 처리된 화면입니다. 위 기술 상세에 실은 4개를 포함해 총 22개이며, 클릭하면 크게 볼 수 있습니다.</p>
+								<p class="shots-note">* 가명 처리된 화면입니다. 클릭하면 확대됩니다.</p>
 								<div class="shots">
 									<h4 class="shots-group">사용자 화면 <span class="n">8</span></h4>
 									<figure class="shot tall">
@@ -1467,7 +1467,7 @@
 										<p class="desc">유사 티켓 추천 결과에 <strong>관련 없는 티켓</strong>이 함께 노출</p>
 										<div class="cause">
 											<b>원인 분석</b>
-											에디터로 작성된 티켓 본문에 HTML 태그·중복 공백·개행이 많이 섞여 있어, 실제 내용보다 마크업 비중이 커서 임베딩이 본문 의미를 제대로 반영하지 못하고, 불필요한 토큰까지 소비
+											티켓 본문에 HTML 태그, 공백, 줄바꿈이 많이 섞여 있음<br>→ 임베딩에 실제 내용이 제대로 반영되지 않고 토큰도 낭비
 										</div>
 									</div>
 									<div class="ts-solution">
@@ -1504,7 +1504,7 @@
 										<p class="desc">앱 언급이 없는 웹 요청을 AI가 <strong>모바일 앱 모듈로 분류</strong>, 그대로 접수 시 웹 요청이 앱 담당자에게 전달</p>
 										<div class="cause">
 											<b>원인 분석</b>
-											시스템 후보 목록이 과거 유사 티켓 순으로 정렬되는데, 문장이 거의 같은 앱 티켓 1건 때문에 웹 티켓이 몇 배 많은데도 모바일이 1순위. 유사도 정렬은 건수를 세지 않아 가장 비슷한 1건이 다수를 이기는 구조였고, 저장된 임베딩으로 재현해 확인
+											시스템 후보를 유사도 순으로 정렬하여, 문장이 거의 같은 앱 티켓 1건이 다수의 웹 티켓보다 앞섬<br>→ 저장된 임베딩으로 재현하여 원인 확인
 										</div>
 									</div>
 									<div class="ts-solution">
@@ -1539,7 +1539,7 @@
 				<article class="proj">
 					<p class="eyebrow"><b>Project 02</b>동화기업(주) · 2026.12 (약 2주)</p>
 					<h3 class="proj-title">그룹웨어 조회 MCP 서버 개발</h3>
-					<p class="proj-sum">AI 대화에서 결재 문서(12개 문서함), 결재선과 의견, 사내 문서를 조회하는 MCP 서버 개발. 단독 설계 및 개발, 운영 배포.</p>
+					<p class="proj-sum">AI 대화에서 결재 문서와 사내 문서를 바로 조회하는 MCP 서버 개발.</p>
 					<p class="proj-impact">조회 도구 10종 · 본인 열람 가능 문서만 조회 · 변경 작업 차단</p>
 					<div class="proj-meta">
 						<span class="chip">Java</span>
@@ -1555,7 +1555,7 @@
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
-										<div class="role-box">단독 설계 및 개발. AI 대화에서 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서를 조회하는 MCP 서버 개발</div>
+										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">핵심 설계 의사결정</div>
@@ -1622,7 +1622,7 @@
 				<article class="proj">
 					<p class="eyebrow"><b>Project 03</b>동화기업(주) · 2026.01 ~ 2026.04</p>
 					<h3 class="proj-title">DB 모니터링 자체 구축 'Argus'</h3>
-					<p class="proj-sum">상용 APM 중 DB 모니터링의 실사용 기능이 Lock 확인뿐임을 확인하고 해당 기능을 직접 개발. 단독 개발.</p>
+					<p class="proj-sum">상용 APM에서 실제로 쓰던 Lock 확인 기능만 직접 개발하여 구독 해지.</p>
 					<p class="proj-impact">연 480만 원 절감 · 근무 시간 외 휴대폰으로 장애 확인 및 조치 가능</p>
 					<div class="proj-meta">
 						<span class="chip">Java 21</span>
@@ -1638,7 +1638,7 @@
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
-										<div class="role-box">단독 개발. 상용 APM 중 DB 모니터링(연 480만 원)의 실사용 기능이 Lock 확인뿐임을 확인, 사용 현황과 절감액 정리 후 팀 공유</div>
+										<div class="role-box">단독 개발. DB 모니터링 사용 현황과 절감액을 정리하여 팀 공유 후 진행</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">기술 상세</div>
@@ -1701,7 +1701,7 @@
 							</div>
 							<div class="panel">
 								<div class="panel-label">화면 미리보기</div>
-								<p class="shots-note">* 사내 정보 보호를 위해 호스트명·계정 등 식별 정보는 가명 처리한 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<p class="shots-note">* 가명 처리된 화면입니다. 클릭하면 확대됩니다.</p>
 								<div class="shots">
 									<figure class="shot">
 										<div class="shot-bar"><span></span><span></span><span></span></div>
@@ -1738,7 +1738,7 @@
 				<article class="proj">
 					<p class="eyebrow"><b>Project 04</b>동화기업(주) · 2025.07 ~ 2026.01</p>
 					<h3 class="proj-title">대외 사이트 3종 Spring Boot 전환</h3>
-					<p class="proj-sum">동화그룹 홈페이지, 컬처빌리지, 동화일렉트로라이트의 ASP 기반 사이트를 Spring Boot REST API로 전환. 백엔드 단독 담당.</p>
+					<p class="proj-sum">동화그룹 홈페이지, 컬처빌리지, 동화일렉트로라이트의 ASP 사이트를 Spring Boot로 전환.</p>
 					<p class="proj-impact">외주 견적 약 1억 원 규모 개발 내재화 · 3개 중 2개 오픈, 1개 오픈 예정</p>
 					<div class="proj-meta">
 						<span class="chip">Java 21</span>
@@ -1849,7 +1849,7 @@
 
 							<div class="panel">
 								<div class="panel-label">화면 미리보기</div>
-								<p class="shots-note">* 사내 정보 보호를 위해 계정·담당자 정보를 가명 처리한 화면입니다. 클릭하면 크게 볼 수 있습니다.</p>
+								<p class="shots-note">* 가명 처리된 화면입니다. 클릭하면 확대됩니다.</p>
 								<div class="shots">
 									<figure class="shot">
 										<div class="shot-bar"><span></span><span></span><span></span></div>
@@ -1911,7 +1911,7 @@
 				<article class="proj">
 					<p class="eyebrow"><b>Project 05</b>동화기업(주) · 2025.01 ~ 2025.07</p>
 					<h3 class="proj-title">배치 시스템 분리 및 인사 연동 Java 전환</h3>
-					<p class="proj-sum">그룹웨어에 포함된 배치를 전용 시스템으로 분리하고 DB 프로시저 기반 인사 연동을 Java로 전환. 2인 팀 중 인사 연동 전환 및 관리자 화면 담당.</p>
+					<p class="proj-sum">그룹웨어에 포함된 배치를 분리하고, DB 프로시저 기반 인사 연동을 Java로 전환.</p>
 					<p class="proj-impact">배치 장애의 서비스 전파 차단 · 매일 발생하던 프로필 이미지 연동 오류 해소</p>
 					<div class="proj-meta">
 						<span class="chip">Java 21</span>
@@ -1994,7 +1994,7 @@
 				<article class="proj">
 					<p class="eyebrow"><b>Project 06</b>동화기업(주) · 2024.01 ~ 2024.09</p>
 					<h3 class="proj-title">M365 MFA 전환 및 백업 로그인 구축</h3>
-					<p class="proj-sum">그룹웨어 로그인을 M365 계정으로 전환하고 MFA 적용, MS 장애 대비 백업 로그인 구축. 단독 설계 및 개발.</p>
+					<p class="proj-sum">그룹웨어 로그인을 M365로 전환하여 MFA 적용, MS 장애에 대비한 백업 로그인 구축.</p>
 					<p class="proj-impact">MS 장애 시 백업 로그인 자동 전환 · 이후 신규 시스템 공통 인증으로 적용</p>
 					<div class="proj-meta">
 						<span class="chip">Node.js</span>
@@ -2009,7 +2009,7 @@
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할 및 개요</div>
-										<div class="role-box">단독 설계 및 개발. 그룹웨어 로그인 M365 전환 및 MFA 적용, 사번 기반 백업 로그인 API를 AWS Lambda로 개발</div>
+										<div class="role-box">단독 설계 및 개발. 사번 기반 백업 로그인 API를 AWS Lambda로 개발</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">기술 상세</div>
@@ -2091,7 +2091,7 @@
 				<article class="proj">
 					<p class="eyebrow"><b>Project 07</b>동화기업(주) · 2025.02 ~ 2025.05</p>
 					<h3 class="proj-title">신규 입사자 계정 생성 자동화</h3>
-					<p class="proj-sum">담당자 인터뷰로 단계별 처리 시간을 분석하여 입사 당일 인사 데이터 수신이 원인임을 확인, SAP 담당자와 협의하여 입사 예정자 데이터 사전 수신. 단독 수행.</p>
+					<p class="proj-sum">입사 예정자 데이터를 SAP에서 미리 받아 계정 생성과 담당자 알림 자동화.</p>
 					<p class="proj-impact">입사자 1인당 처리 시간 43% 단축 (56분 → 32분) · 계정 생성 2일 → 1일</p>
 					<div class="proj-meta">
 						<span class="chip">SAP 인사 연동</span>
@@ -2222,7 +2222,7 @@
 											</div>
 											<div class="outcome">
 												<b>기타</b>
-												<p>결재 문서 모바일 열람 및 처리, 사내 공용 문자 발송 API, 회의실 예약 Outlook 캘린더 연동, 모바일 조직도 API 개선</p>
+												<p>결재 모바일 처리, 공용 문자 발송 API, 회의실 예약 Outlook 연동</p>
 											</div>
 										</div>
 									</div>
@@ -2244,6 +2244,21 @@
 				<p class="sec-desc">연 400건 이상의 현업 요청을 처리하며 수행한 DB 성능 개선 사례입니다.</p>
 
 				<div class="case-grid">
+					<div class="case-card">
+						<h3>전자결재 처리 지연 개선
+							<span>인덱스 추가, 알림 분리</span>
+						</h3>
+						<p class="case-row"><b>문제</b> 결재 화면 응답 지연, 일괄 승인 49.6초 소요</p>
+						<p class="case-row"><b>원인</b> APM 통계와 실행 계획 분석으로 약 395만 건 결재문서 <strong>테이블 전체 조회</strong> 확인</p>
+						<p class="case-row"><b>조치</b> 개발 DB 검증 후 운영 DB <strong>인덱스 추가</strong>, 결재와 함께 처리되던 모바일 알림 분리</p>
+						<div class="key-result orange">
+							<span class="label">RESPONSE TIME</span>
+							<span class="old">5.13s</span>
+							<span class="arrow">→</span>
+							<span class="new">1.10s</span>
+							<span class="gain">79% 단축</span>
+						</div>
+					</div>
 					<div class="case-card">
 						<h3>위임전결규정 조회 개선
 							<span>인덱스 설계</span>
@@ -2351,11 +2366,11 @@
 								<span class="chip chip-blue">AWS Bedrock (Claude)</span>
 								<span class="chip chip-blue">pgvector (HNSW)</span>
 								<span class="chip chip-blue">RAG 검색 파이프라인</span>
-								<span class="chip chip-blue">LLM 게이트웨이</span>
-								<span class="chip chip-blue">프롬프트 가드레일</span>
+								<span class="chip chip-blue">업무 범위 필터링</span>
+								<span class="chip chip-blue">AI 비용 제한</span>
 							</div>
 						</div>
-						<p class="note">티켓 이력을 임베딩해 활용하는 RAG 기반 AI 기능과, 업무 범위 밖 질문 차단과 비용 제한을 설계하고 개발한 경험</p>
+						<p class="note">RAG 기반 AI 기능, 업무 범위 밖 질문 차단, 비용 제한 설계 및 개발</p>
 					</div>
 
 					<div class="skill-card">

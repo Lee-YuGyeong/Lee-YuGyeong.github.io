@@ -7,7 +7,7 @@
 	<meta name="robots" content="noindex, nofollow">
 	<meta name="google-site-verification" content="dmxk5Wxv-tqtewTdnAczTsWw-jNQuRQg0rDOgwgXBnQ" />
 	<title>이유경 | Full-stack Engineer</title>
-	<meta name="description" content="운영의 문제를 시스템 개선의 기회로 만드는 5년 차 풀스택 엔지니어 이유경입니다. 레거시 현대화, Cloud-Native 전환, AI 기능 구축 경험을 소개합니다.">
+	<meta name="description" content="반복되는 불편을 시스템으로 고치는 5년 차 풀스택 개발자 이유경입니다. AI 기능 개발, 레거시 전환, DB 튜닝 경험을 소개합니다.">
 	<link rel="canonical" href="https://lee-yugyeong.github.io/">
 
 	<!-- 카톡·슬랙 공유 시 미리보기 카드 -->
@@ -16,14 +16,14 @@
 	<meta property="og:locale" content="ko_KR">
 	<meta property="og:url" content="https://lee-yugyeong.github.io/">
 	<meta property="og:title" content="이유경 | Full-stack Engineer">
-	<meta property="og:description" content="운영의 문제를 시스템 개선의 기회로 만드는 5년 차 풀스택 엔지니어. 레거시 현대화, Cloud-Native 전환, AI 기능 구축.">
+	<meta property="og:description" content="반복되는 불편을 시스템으로 고치는 5년 차 풀스택 개발자 이유경입니다. AI 기능 개발, 레거시 전환, DB 튜닝 경험을 소개합니다.">
 	<meta property="og:image" content="https://lee-yugyeong.github.io/images/og-image.png">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
 	<meta property="og:image:alt" content="이유경 · Full-stack Engineer 포트폴리오">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="이유경 | Full-stack Engineer">
-	<meta name="twitter:description" content="운영의 문제를 시스템 개선의 기회로 만드는 5년 차 풀스택 엔지니어. 레거시 현대화, Cloud-Native 전환, AI 기능 구축.">
+	<meta name="twitter:description" content="반복되는 불편을 시스템으로 고치는 5년 차 풀스택 개발자 이유경입니다. AI 기능 개발, 레거시 전환, DB 튜닝 경험을 소개합니다.">
 	<meta name="twitter:image" content="https://lee-yugyeong.github.io/images/og-image.png">
 
 	<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230d1117%22/><text x=%2216%22 y=%2270%22 font-size=%2248%22 font-family=%22monospace%22 fill=%22%233fb950%22>&gt;_</text></svg>">
@@ -698,7 +698,7 @@
 		/* 7건을 같은 크기로 깔면 최신 작업이 오래된 과제에 묻힌다.
 		   최신 2건만 카드로 펼치고 나머지는 한 줄 목록으로 — 아래로 갈수록 가벼워지게. */
 		/* 카드 높이를 맞추지 않는다(align-items:start) — 분량 차이 자체가 위계다 */
-		.side-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+		.side-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
 		.side-card {
 			border: 1px solid var(--border); border-radius: 12px;
 			background: var(--surface); padding: 20px;
@@ -1050,7 +1050,7 @@
 			.case-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
 			.case-card { padding: 5mm; }
 			/* 펼친 카드는 이제 2건뿐 */
-			.side-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm 9mm; align-items: start; }
+			.side-grid { grid-template-columns: 1fr; gap: 5mm 9mm; align-items: start; }
 			.skill-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
 			.side-card, .skill-card { padding: 4mm; }
 			.side-head { flex-direction: column; align-items: flex-start; gap: 1mm; }
@@ -1122,11 +1122,11 @@
 				<div class="hero-grid">
 					<div>
 						<p class="tag">&lt;<b>Developer</b>/&gt;</p>
-						<h1>운영의 문제를<br><span class="hl">시스템 개선의 기회</span>로<br>만드는 개발자</h1>
+						<h1>반복되는 불편을<br><span class="hl">시스템으로</span> 고치는<br>개발자</h1>
 						<p class="intro">
 							5년 차 풀스택 엔지니어 이유경입니다.<br>
-							<strong>약 2,500명이 사용하는 그룹사 기간 시스템</strong>을 운영하며,<br>
-							반복되는 요청의 원인을 찾아 <strong>시스템으로 개선</strong>해 왔습니다.
+							<strong>약 2,500명이 사용하는 전사 업무시스템</strong>을 운영하며,<br>
+							요구사항 정리부터 <strong>설계, 개발, 운영</strong>까지 직접 맡고 있습니다.
 						</p>
 						<div class="hero-actions">
 							<a class="btn" target="_blank" href="https://github.com/Lee-YuGyeong">github</a>
@@ -1145,11 +1145,10 @@
   <span class="t-key">"role"</span>: <span class="t-str">"Full-stack Engineer"</span>,
   <span class="t-key">"experience"</span>: <span class="t-str">"4y 5m"</span>,
   <span class="t-key">"focus"</span>: [
-    <span class="t-str">"Cloud-Native"</span>,
-    <span class="t-str">"Security"</span>,
-    <span class="t-str">"Refactoring"</span>
-  ],
-  <span class="t-key">"status"</span>: <span class="t-str">"Ready to solve problems"</span>
+    <span class="t-str">"AI 기능 개발"</span>,
+    <span class="t-str">"레거시 전환"</span>,
+    <span class="t-str">"DB 튜닝"</span>
+  ]
 }
 
 </span><span id="t-tail"><span class="t-prompt">user@dev:~/portfolio$</span> <span class="t-caret"></span></span></pre>
@@ -1171,7 +1170,7 @@
 					</div>
 					<div class="metric purple">
 						<b>2,500명</b>
-						<span>그룹사 기간 시스템<br>End-to-End 운영</span>
+						<span>사용자 규모의<br>전사 업무시스템 운영</span>
 					</div>
 				</div>
 			</div>
@@ -1188,7 +1187,7 @@
 					<div class="job-period">2022.07 – 재직 중<small>(총 4년 5개월)</small></div>
 					<div class="job-body">
 						<h3>동화기업(주)</h3>
-						<p class="role">디지털혁신실 대리 · Web Developer (풀스택)</p>
+						<p class="role">디지털혁신실 스마트워크팀 대리 · 풀스택 개발</p>
 						<ul>
 							<li>그룹웨어, 전자결재, ITSM 등 전사 업무시스템의 요구사항 분석, 설계, 개발, 운영 담당 (약 2,500명)</li>
 							<li>전담 기획자 부재 환경에서 현업 요청을 기능으로 정의하여 개발, 연 400건 이상 처리</li>
@@ -1463,7 +1462,7 @@
 								<p class="ts-subject">리치 텍스트 본문으로 인한 RAG 검색 품질 저하</p>
 								<div class="ts-grid">
 									<div class="ts-problem">
-										<div class="ts-label">문제 상황 (Problem)</div>
+										<div class="ts-label">문제</div>
 										<p class="desc">유사 티켓 추천 결과에 <strong>관련 없는 티켓</strong>이 함께 노출</p>
 										<div class="cause">
 											<b>원인 분석</b>
@@ -1471,7 +1470,7 @@
 										</div>
 									</div>
 									<div class="ts-solution">
-										<div class="ts-label">해결 (Solution Strategy)</div>
+										<div class="ts-label">해결</div>
 										<div class="ts-step">
 											<span class="n">1</span>
 											<div>
@@ -1489,8 +1488,8 @@
 									</div>
 								</div>
 								<div class="ts-outcome">
-									<span class="label">KEY OUTCOME</span>
-									<span class="big">추천 정확도 개선</span>
+									<span class="label">결과</span>
+									<span class="big">관련 없는 티켓 노출 감소</span>
 									<span class="note">임베딩 토큰 사용량 감소</span>
 								</div>
 							</div>
@@ -1500,7 +1499,7 @@
 								<p class="ts-subject">유사도 기반 후보 정렬로 인한 웹/앱 오분류</p>
 								<div class="ts-grid">
 									<div class="ts-problem">
-										<div class="ts-label">문제 상황 (Problem)</div>
+										<div class="ts-label">문제</div>
 										<p class="desc">앱 언급이 없는 웹 요청을 AI가 <strong>모바일 앱 모듈로 분류</strong>, 그대로 접수 시 웹 요청이 앱 담당자에게 전달</p>
 										<div class="cause">
 											<b>원인 분석</b>
@@ -1508,7 +1507,7 @@
 										</div>
 									</div>
 									<div class="ts-solution">
-										<div class="ts-label">해결 (Solution Strategy)</div>
+										<div class="ts-label">해결</div>
 										<div class="ts-step">
 											<span class="n">1</span>
 											<div>
@@ -1526,7 +1525,7 @@
 									</div>
 								</div>
 								<div class="ts-outcome">
-									<span class="label">KEY OUTCOME</span>
+									<span class="label">결과</span>
 									<span class="big">오분류 재발 차단</span>
 									<span class="note">스키마 변경·재임베딩 없이 해결</span>
 								</div>
@@ -1879,7 +1878,7 @@
 								<p class="ts-subject">분산 환경 내 Azure AD 인증 정합성 이슈 해결</p>
 								<div class="ts-grid">
 									<div class="ts-problem">
-										<div class="ts-label">문제 상황 (Problem)</div>
+										<div class="ts-label">문제</div>
 										<p class="desc">서버 이중화 환경에서 Azure AD 로그인 시 간헐적 <strong>state 불일치</strong> 오류로 로그인 실패</p>
 										<div class="cause">
 											<b>원인 분석</b>
@@ -1887,7 +1886,7 @@
 										</div>
 									</div>
 									<div class="ts-solution">
-										<div class="ts-label">해결 (Solution Strategy)</div>
+										<div class="ts-label">해결</div>
 										<div class="ts-step">
 											<span class="n">1</span>
 											<div>
@@ -1898,7 +1897,7 @@
 									</div>
 								</div>
 								<div class="ts-outcome">
-									<span class="label">KEY OUTCOME</span>
+									<span class="label">결과</span>
 									<span class="big">추가 인프라 비용 $0</span>
 									<span class="note">Redis 없이 간헐적 인증 실패 해결</span>
 								</div>

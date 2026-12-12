@@ -20,7 +20,7 @@
   <g font-size="14" fill="#555" text-anchor="middle">
     <text x="150" y="150">사용자 질문</text>
     <text x="150" y="176">필요한 조회 도구 호출</text>
-    <text x="460" y="150">조회 도구 10종</text>
+    <text x="460" y="150">결재, 문서 조회</text>
     <text x="460" y="176">첨부파일 내용 추출</text>
     <text x="460" y="202">호출 기록</text>
     <text x="460" y="240" font-size="12.5" fill="#888">Spring Boot, Spring AI</text>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="760" viewBox="0 0 600 760" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#555"/>
+    </marker>
+  </defs>
+  <g fill="#ffffff" stroke="#999" stroke-width="2">
+    <rect x="4" y="4"   width="592" height="140" rx="12"/>
+    <rect x="4" y="200" width="592" height="160" rx="12" stroke="#333" stroke-width="3"/>
+    <rect x="4" y="416" width="592" height="160" rx="12"/>
+    <rect x="4" y="632" width="592" height="124" rx="12"/>
+  </g>
+  <g font-size="30" font-weight="700" fill="#222">
+    <text x="36" y="58">AI 대화</text>
+    <text x="36" y="254">MCP 서버</text>
+    <text x="36" y="470">그룹웨어 API</text>
+    <text x="36" y="686">그룹웨어 DB</text>
+  </g>
+  <g font-size="24" fill="#555">
+    <text x="36" y="104">사용자 질문, 조회 도구 호출</text>
+    <text x="36" y="300">결재, 문서 조회</text>
+    <text x="36" y="334">첨부파일 내용 추출, 호출 기록</text>
+    <text x="36" y="516">조회 전용 REST API, API Key 인증</text>
+    <text x="36" y="550">권한 확인 (본인 열람 가능 문서만)</text>
+    <text x="36" y="732">결재 문서, 사내 문서, 첨부파일</text>
+  </g>
+  <g font-size="20" fill="#888" text-anchor="end">
+    <text x="568" y="254">Spring Boot, Spring AI</text>
+    <text x="568" y="686">MSSQL</text>
+  </g>
+  <g stroke="#555" stroke-width="2.5" marker-end="url(#ah)">
+    <line x1="300" y1="148" x2="300" y2="194"/>
+    <line x1="300" y1="364" x2="300" y2="410"/>
+    <line x1="300" y1="580" x2="300" y2="626"/>
+  </g>
+</svg>

@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="282" viewBox="0 0 1200 282" font-family="-apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#555"/>
     </marker>
   </defs>
   <g fill="#ffffff" stroke="#999" stroke-width="1.5">
-    <rect x="4"   y="10" width="250" height="230" rx="10"/>
-    <rect x="320" y="10" width="260" height="230" rx="10" stroke="#333" stroke-width="2.5"/>
-    <rect x="646" y="10" width="260" height="230" rx="10"/>
-    <rect x="972" y="10" width="224" height="230" rx="10"/>
+    <rect x="4"   y="10" width="250" height="262" rx="10"/>
+    <rect x="320" y="10" width="260" height="262" rx="10" stroke="#333" stroke-width="2.5"/>
+    <rect x="646" y="10" width="260" height="262" rx="10"/>
+    <rect x="972" y="10" width="224" height="262" rx="10"/>
   </g>
   <g font-size="24" font-weight="700" fill="#222" text-anchor="middle">
     <text x="129"  y="56">AI 대화</text>
@@ -19,22 +19,23 @@
   <g font-size="19" fill="#555" text-anchor="middle">
     <text x="129" y="108">사용자 질문</text>
     <text x="129" y="140">조회 도구 호출</text>
-    <text x="450" y="108">결재, 문서 조회</text>
-    <text x="450" y="140">첨부파일 내용 추출</text>
-    <text x="450" y="172">호출 기록</text>
-    <text x="450" y="214" font-size="16" fill="#888">Spring Boot, Spring AI</text>
+    <text x="450" y="108">로그인 사용자 확인</text>
+    <text x="450" y="140">결재, 문서 조회</text>
+    <text x="450" y="172">첨부파일 내용, 이미지</text>
+    <text x="450" y="204">호출 기록, 피드백</text>
+    <text x="450" y="246" font-size="16" fill="#888">Spring Boot, Spring AI</text>
     <text x="776" y="108">조회 전용 REST API</text>
     <text x="776" y="140">API Key 인증</text>
     <text x="776" y="172">권한 확인</text>
-    <text x="776" y="214" font-size="16" fill="#888">본인 열람 가능 문서만</text>
+    <text x="776" y="246" font-size="16" fill="#888">본인 열람 가능 문서만</text>
     <text x="1084" y="108">결재 문서</text>
     <text x="1084" y="140">사내 문서</text>
     <text x="1084" y="172">첨부파일</text>
-    <text x="1084" y="214" font-size="16" fill="#888">MSSQL</text>
+    <text x="1084" y="246" font-size="16" fill="#888">MSSQL</text>
   </g>
   <g stroke="#555" stroke-width="2" marker-end="url(#ah)">
-    <line x1="256" y1="125" x2="316" y2="125"/>
-    <line x1="582" y1="125" x2="642" y2="125"/>
-    <line x1="908" y1="125" x2="968" y2="125"/>
+    <line x1="256" y1="141" x2="316" y2="141"/>
+    <line x1="582" y1="141" x2="642" y2="141"/>
+    <line x1="908" y1="141" x2="968" y2="141"/>
   </g>
 </svg>

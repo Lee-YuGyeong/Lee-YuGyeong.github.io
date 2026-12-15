@@ -1550,25 +1550,29 @@
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할</div>
-										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서</div>
+										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서, 첨부파일 내용과 이미지</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">주요 설계</div>
 										<div class="detail-item">
-											<b>권한 판단은 그룹웨어가</b>
-											<p>그룹웨어에 조회 전용 REST API와 API Key 인증을 추가하고 권한 판단은 그룹웨어가 하도록 구성, <strong>본인 열람 가능 문서만</strong> 조회</p>
+											<b>본인 확인과 권한 판단</b>
+											<p>사내 MCP 게이트웨이 토큰이나 M365 로그인으로 사용자를 확인하고 <strong>AI가 넣은 값으로는 사용자를 정하지 않음</strong>. 권한 판단은 그룹웨어에 추가한 조회 전용 REST API(API Key 인증)가 하도록 구성, 본인 열람 가능 문서만 조회</p>
 										</div>
 										<div class="detail-item">
 											<b>조회 전용</b>
 											<p>조회 전용으로 구성하여 결재 승인, 문서 등록 등 <strong>변경 작업 차단</strong>, 조회수와 열람 기록 미반영</p>
 										</div>
 										<div class="detail-item">
-											<b>첨부파일 내용 추출</b>
-											<p>첨부파일(pptx, xlsx, docx, pdf, hwp 등) 내용 추출 구현, 압축 폭탄 차단과 동시 처리 제한으로 서버 메모리 보호</p>
+											<b>첨부파일 내용과 이미지 읽기</b>
+											<p>첨부파일(pptx, xlsx, docx, pdf, hwp 등) 내용 추출 구현, 캡처 화면이나 스캔 문서처럼 글자로 읽히지 않는 내용은 이미지로 전달. 압축 폭탄 차단과 동시 처리 제한으로 서버 메모리 보호</p>
 										</div>
 										<div class="detail-item">
 											<b>호출 기록과 개인정보 보호</b>
-											<p>호출 기록과 관리 대시보드 구축, 결재 제목과 본문은 기록에서 제외</p>
+											<p>호출 기록에는 누가, 어떤 도구를, 언제 불렀는지와 성공 여부만 남기고 <strong>질문과 문서 내용은 제외</strong>, 관리 대시보드에서 응답 속도와 실패 확인</p>
+										</div>
+										<div class="detail-item">
+											<b>사용자 피드백 수집</b>
+											<p>답하지 못하면 개발팀에 남길지 한 번 묻고, 사용자가 확인한 틀린 답, 빠진 문서, 오류를 관리자만 보는 화면에 모음</p>
 										</div>
 									</div>
 								</div>
@@ -1594,6 +1598,7 @@
 												<span class="chip chip-blue">Java</span>
 												<span class="chip chip-blue">Spring Boot</span>
 												<span class="chip chip-blue">Spring AI (MCP)</span>
+												<span class="chip chip-blue">OAuth 2.0</span>
 												<span class="chip chip-blue">Apache POI</span>
 												<span class="chip chip-blue">Claude Code</span>
 											</div>

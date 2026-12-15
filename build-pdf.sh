@@ -18,7 +18,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 # file:// 로 열면 폰트·이미지 로딩이 불안정해서 임시 서버를 띄운다
 python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER_PID=$!
-trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+trap 'kill $SERVER_PID 2>/dev/null || true; wait $SERVER_PID 2>/dev/null || true; rm -f "$OUT.tmp"' EXIT
 
 for _ in $(seq 1 40); do
 	curl -sf -o /dev/null "http://127.0.0.1:$PORT/index.html" && break
@@ -32,6 +32,27 @@ done
 	--virtual-time-budget=30000 \
 	--print-to-pdf="$OUT" \
 	"http://127.0.0.1:$PORT/index.html?print=1" 2>/dev/null
+
+# Chrome이 스크린샷을 원본 해상도(2880px)로 그대로 박아넣어 PDF가 4배 부푼다.
+# 인쇄에 필요한 건 150dpi 뿐이라 다시 샘플링해서 되돌린다 — 텍스트·링크는 벡터로 남는다.
+if command -v gs >/dev/null 2>&1; then
+	BEFORE=$(du -h "$OUT" | cut -f1)
+	if gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.7 -dNOPAUSE -dBATCH -dQUIET \
+		-dDetectDuplicateImages=true \
+		-dDownsampleColorImages=true -dColorImageDownsampleType=/Bicubic -dColorImageResolution=150 \
+		-dDownsampleGrayImages=true -dGrayImageDownsampleType=/Bicubic -dGrayImageResolution=150 \
+		-dAutoFilterColorImages=false -dColorImageFilter=/FlateEncode \
+		-dAutoFilterGrayImages=false -dGrayImageFilter=/FlateEncode \
+		-sOutputFile="$OUT.tmp" "$OUT"; then
+		mv "$OUT.tmp" "$OUT"
+		echo "이미지 150dpi 재샘플링: $BEFORE → $(du -h "$OUT" | cut -f1)"
+	else
+		rm -f "$OUT.tmp"
+		echo "재샘플링 실패 — Chrome 원본 PDF를 그대로 둡니다." >&2
+	fi
+else
+	echo "Ghostscript(gs)가 없어 재샘플링을 건너뜁니다 — brew install ghostscript" >&2
+fi
 
 PAGES=$(python3 -c "
 import re,sys

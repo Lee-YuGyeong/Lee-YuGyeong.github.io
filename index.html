@@ -770,6 +770,33 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
   .feature .kc-res { order: 3; }
   .kc-res strong { font-size: 30px; }
 }
+
+/* Performance: 마우스를 올리거나 키보드로 고르면 조치 내용이 떠오름 (자리는 미리 잡아 두어 아래가 밀리지 않게) */
+#performance .perf p.fix { display: block !important; order: 4; margin-top: 14px; padding-top: 12px; border-top: 1px solid #cdd5e6; font-size: var(--fs-small); line-height: 1.6; color: var(--text) !important; min-height: 3.2em; }
+#performance .perf p.fix b { display: block; font-size: var(--fs-caption); font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+#performance .perf .row { outline: none; }
+#performance .perf .row:focus-visible h3 { color: var(--blue); }
+@media (hover: hover) {
+  #performance .perf p.fix { opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+  #performance .perf .row:hover p.fix, #performance .perf .row:focus-within p.fix { opacity: 1; transform: none; }
+  #performance .perf .row .num { transition: transform .3s ease; }
+  #performance .perf .row:hover .num { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { #performance .perf p.fix, #performance .perf .row .num { transition: none; transform: none !important; } }
+
+/* 상세 패널 성과 숫자: 제목보다 튀지 않게 (페이지 프로젝트 칸 성과와 같은 크기) */
+.dr-key b { font-size: 36px !important; letter-spacing: -.03em; }
+.dr-key span { margin-top: 8px; }
+@media (max-width: 600px) { .dr-key b { font-size: 30px !important; } }
+
+/* 프로젝트 칸 전체를 눌러 상세 패널 열기 */
+.feature[data-open] { cursor: pointer; }
+.feature[data-open] h3 { transition: color .2s ease; }
+@media (hover: hover) {
+  .feature[data-open]:hover h3 { color: var(--blue); }
+  .feature[data-open]:hover .more { color: var(--blue); border-color: var(--blue); }
+  .feature[data-open]:hover .more .arr { transform: translateX(4px); }
+}
 </style></head>
 <body>
 
@@ -917,8 +944,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
         <a class="oa" href="#" data-d="5"><span class="w">2025.02 – 2025.05</span><b>신규 입사자 계정 생성 자동화</b><em>처리 시간 43% 단축</em></a>
         <a class="oa" href="#" data-d="6"><span class="w">2024.01 – 2024.09</span><b>M365 MFA 전환 및 백업 로그인 구축</b><em>MS 장애 시 자동 전환</em></a>
         <a class="oa" href="#" data-d="7"><span class="w">2022.07 – 현재</span><b>전사 업무시스템 운영 및 그룹웨어 개선</b><em>현업 요청 연 400건 이상</em></a>
-        <a class="oa" href="https://github.com/Lee-YuGyeong/NHNAI" target="_blank" rel="noopener"><span class="w">2026.09 (사이드)</span><b>특수인공지능대응센터</b><em>NHN AI 게임 해커톤 챌린지상</em></a>
-        <a class="oa" href="https://github.com/Lee-YuGyeong/humanish" target="_blank" rel="noopener"><span class="w">2026.07 – 2026.08 (사이드)</span><b>사람인 척 (humanish)</b><em>3인 팀 13일, 3D 웹 게임</em></a>
+        <a class="oa" href="https://github.com/Lee-YuGyeong/humanish" target="_blank" rel="noopener"><span class="w">2026.07 – 2026.08 (사이드)</span><b>사람인 척 (humanish)</b><em>NHN AI 게임 해커톤 챌린지상</em></a>
       </div>
     </div>
   </section>
@@ -927,35 +953,35 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
     <div class="container">
       <div class="sec-title"><span class="no">03</span><h2>Performance</h2><span class="ko">성능 개선</span></div>
       <div class="perf">
-        <div class="row">
+        <div class="row" tabindex="0">
           <div><p class="num">1.10s</p><p class="from">5.13s에서 <b>79%</b> 단축</p></div>
           <div><h3>전자결재 처리 지연 개선</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>5.13s</em></div><div class="bar after"><span style="--w:21.4%"></span><em>1.10s</em></div></div>
-            <p class="fix">운영 DB 인덱스 추가, 결재와 함께 처리되던 모바일 알림 분리</p></div>
+            <p class="fix"><b>조치</b>운영 DB 인덱스 추가, 결재와 함께 처리되던 모바일 알림 분리</p></div>
         </div>
-        <div class="row">
+        <div class="row" tabindex="0">
           <div><p class="num">0.4s</p><p class="from">8.5s에서 <b>95%</b> 개선</p></div>
           <div><h3>위임전결규정 조회 개선</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>8.5s</em></div><div class="bar after"><span style="--w:4.7%"></span><em>0.4s</em></div></div>
-            <p class="fix">복합 인덱스, 커버링 인덱스 추가</p></div>
+            <p class="fix"><b>조치</b>복합 인덱스, 커버링 인덱스 추가</p></div>
         </div>
-        <div class="row">
+        <div class="row" tabindex="0">
           <div><p class="num">0.9s</p><p class="from">22s에서 <b>96%</b> 향상</p></div>
           <div><h3>결재문서 엑셀 다운로드 API 개선</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>22s</em></div><div class="bar after"><span style="--w:4.1%"></span><em>0.9s</em></div></div>
-            <p class="fix">집계 쿼리 튜닝, Bulk Insert로 전환</p></div>
+            <p class="fix"><b>조치</b>집계 쿼리 튜닝, Bulk Insert로 전환</p></div>
         </div>
-        <div class="row">
+        <div class="row" tabindex="0">
           <div><p class="num">&lt; 5%</p><p class="from">파편화율 40%에서, 조회 <b>30%+</b> 개선</p></div>
           <div><h3>결재 테이블 인덱스 재구성</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>파편화율 40%</em></div><div class="bar after"><span style="--w:12.5%"></span><em>5% 미만</em></div></div>
-            <p class="fix">사용자가 적은 시간대에 Index Rebuild 수행</p></div>
+            <p class="fix"><b>조치</b>사용자가 적은 시간대에 Index Rebuild 수행</p></div>
         </div>
-        <div class="row">
+        <div class="row" tabindex="0">
           <div><p class="num">0.5s</p><p class="from">19s에서 <b>97%</b> 개선</p></div>
           <div><h3>결재 취소 처리 속도 개선</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>19s</em></div><div class="bar after"><span style="--w:2.6%"></span><em>0.5s</em></div></div>
-            <p class="fix">WHERE 절에 인덱스 컬럼 조건 추가, 첨부파일 있는 결재자에게만 실행</p></div>
+            <p class="fix"><b>조치</b>WHERE 절에 인덱스 컬럼 조건 추가, 첨부파일 있는 결재자에게만 실행</p></div>
         </div>
       </div>
     </div>
@@ -1947,8 +1973,8 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
     var a=links.filter(function(x){return x.dataset.d===String(k);})[0],card=a.closest('.feature');
     var h=el('header','dr-hero'),l=el('div'),d=el('p','dr-date'),n=el('h3');
     d.textContent=t.dataset.date;n.textContent=t.dataset.title;n.id='dr-title';l.appendChild(d);l.appendChild(n);h.appendChild(l);
-    var key=el('div','dr-key'+(card?'':' txt')),b=el('b');b.textContent=(card?card.querySelector('.big'):a.querySelector('em')).textContent;key.appendChild(b);
-    if(card){var c=el('span');c.textContent=card.querySelector('.big-cap').textContent;key.appendChild(c);}
+    var key=el('div','dr-key'+(card?'':' txt')),b=el('b');b.textContent=(card?card.querySelector('.kc-res strong, .big'):a.querySelector('em')).textContent;key.appendChild(b);
+    if(card){var c=el('span');c.textContent=card.querySelector('.kc-res span, .big-cap').textContent;key.appendChild(c);}
     h.appendChild(key);
     if(role)h.appendChild(el('dl','dr-role','<dt>역할</dt><dd>'+role.innerHTML+'</dd>'));
     db.appendChild(h);
@@ -2040,6 +2066,20 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
     var z=lb.classList.contains('open');
     if(e.key==='Escape'){if(z)lb.classList.remove('open');else close();}
     else if(!z&&step&&e.target.closest&&e.target.closest('.gal')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}
+  });
+})();
+</script>
+<script>
+/* 프로젝트 칸 아무 곳이나 누르면 그 칸의 "자세히 보기"를 누른 것과 같게 (글자를 드래그해 고를 때는 제외) */
+(function(){
+  document.querySelectorAll('.feature').forEach(function(card){
+    var more=card.querySelector('.more[data-d]'); if(!more) return;
+    card.setAttribute('data-open','');
+    card.addEventListener('click',function(e){
+      if(e.target.closest('a,button')) return;
+      var sel=window.getSelection&&String(window.getSelection()); if(sel) return;
+      more.click();
+    });
   });
 })();
 </script>

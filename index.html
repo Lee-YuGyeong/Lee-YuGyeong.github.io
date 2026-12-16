@@ -1926,13 +1926,13 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
       all(p,'.detail-shots').forEach(function(d){if(d.children.length===1)d.classList.add('one');});
       move(p,section(label(p),label(p).split(':')[0]));
     });
+    var ts=all(c,'.ts');if(ts.length){var s=section('트러블슈팅');ts.forEach(function(x){s.appendChild(trouble(x));});}
     pick('.dshots').forEach(function(p){
       var box=p.querySelector('.dshots'),s;
       if(box.querySelectorAll('.dshot').length<3){s=section(label(p),'프로세스');box.className='pair';move(p,s);return;}
       s=section(label(p),'화면');gal=gallery(box);s.appendChild(gal.node);var n=p.querySelector('.shots-note');if(n)s.appendChild(n);
     });
     all(db,'.dshot').forEach(function(f){var x=cap(f),fc=f.querySelector('figcaption');if(!x[1])return;fc.innerHTML='<b></b><span></span>';fc.firstChild.textContent=x[0];fc.lastChild.textContent=x[1];f.dataset.cap=x.join(': ');});
-    var ts=all(c,'.ts');if(ts.length){var s=section('트러블슈팅');ts.forEach(function(x){s.appendChild(trouble(x));});}
     pick('.stack-group').forEach(function(p){move(p,section(label(p)));});
     var nk=$('d'+(+k+1))?+k+1:0,nb=el('button','dr-next','<span>다음 프로젝트</span><b></b><i aria-hidden="true">→</i>');
     nb.type='button';nb.children[1].textContent=$('d'+nk).dataset.title;nb.addEventListener('click',function(){fill(nk);dr.focus();});db.appendChild(nb);

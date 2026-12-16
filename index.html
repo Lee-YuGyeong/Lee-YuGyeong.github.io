@@ -921,7 +921,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
           <p class="kc-idx"><b>02</b>2026.12</p>
           <h3>그룹웨어 조회<br>MCP 서버 개발</h3>
           <p class="kc-res"><strong>대화 한 번으로</strong><span>여러 화면을 오가며 찾던 결재, 사내 문서를 AI 대화에서 바로 조회</span></p>
-          <p class="desc">본인이 볼 수 있는 문서만 조회하고 변경 작업은 막은, 조회 전용 MCP 서버.</p>
+          <p class="desc">로그인한 본인 권한 안에서만 동작하는 그룹웨어 MCP 서버.</p>
           <p class="stack">Java, Spring Boot, Spring AI, MSSQL</p>
           <a class="more" href="#" data-d="1">자세히 보기 <span class="arr">→</span></a>
         </div>
@@ -933,7 +933,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
           <p class="kc-idx"><b>03</b>2026.01 – 2026.04</p>
           <h3>DB 모니터링<br>자체 구축 'Argus'</h3>
           <p class="kc-res"><strong>480만 원</strong><span>연간 상용 APM 구독료 절감</span></p>
-          <p class="desc">상용 APM에서 실제로 쓰던 Lock 확인 기능만 직접 개발하고 구독 해지.</p>
+          <p class="desc">상용 APM에서 실제로 쓰던 DB Lock 확인 기능만 직접 개발하고 구독 해지.</p>
           <p class="stack">Java 21, Spring Boot 4, Spring Data JPA, MSSQL</p>
           <a class="more" href="#" data-d="2">자세히 보기 <span class="arr">→</span></a>
         </div>
@@ -953,7 +953,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 
       <div class="others">
         <h4>그 밖의 프로젝트</h4>
-        <a class="oa" href="#" data-d="4"><span class="w">2025.01 – 2025.07</span><b>배치 시스템 분리 및 인사 연동 Java 전환</b><em>배치 장애 서비스 전파 차단</em></a>
+        <a class="oa" href="#" data-d="4"><span class="w">2025.01 – 2025.07</span><b>배치 시스템 분리 및 인사 연동 Java 전환</b><em>배치 장애가 서비스로 번지지 않게 분리</em></a>
         <a class="oa" href="#" data-d="5"><span class="w">2025.02 – 2025.05</span><b>신규 입사자 계정 생성 자동화</b><em>처리 시간 43% 단축</em></a>
         <a class="oa" href="#" data-d="6"><span class="w">2024.01 – 2024.09</span><b>M365 MFA 전환 및 백업 로그인 구축</b><em>MS 장애 시 자동 전환</em></a>
         <a class="oa" href="#" data-d="7"><span class="w">2022.07 – 현재</span><b>전사 업무시스템 운영 및 그룹웨어 개선</b><em>현업 요청 연 400건 이상</em></a>
@@ -974,7 +974,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
         </div>
         <div class="row" tabindex="0">
           <div><p class="num">0.4s</p><p class="from">8.5s에서 <b>95%</b> 개선</p></div>
-          <div><h3>위임전결규정 조회 개선</h3>
+          <div><h3>결재 규정 조회 개선</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>8.5s</em></div><div class="bar after"><span style="--w:4.7%"></span><em>0.4s</em></div></div>
             <p class="fix"><b>조치</b>복합 인덱스, 커버링 인덱스 추가</p></div>
         </div>
@@ -985,7 +985,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
             <p class="fix"><b>조치</b>집계 쿼리 튜닝, Bulk Insert로 전환</p></div>
         </div>
         <div class="row" tabindex="0">
-          <div><p class="num">&lt; 5%</p><p class="from">파편화율 40%에서, 조회 <b>30%+</b> 개선</p></div>
+          <div><p class="num">&lt; 5%</p><p class="from">인덱스 파편화 40%를 5% 미만으로, 조회 <b>30% 이상</b> 빨라짐</p></div>
           <div><h3>결재 테이블 인덱스 재구성</h3>
             <div class="bars" aria-hidden="true"><div class="bar before"><span></span><em>파편화율 40%</em></div><div class="bar after"><span style="--w:12.5%"></span><em>5% 미만</em></div></div>
             <p class="fix"><b>조치</b>사용자가 적은 시간대에 Index Rebuild 수행</p></div>
@@ -1699,7 +1699,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 											<b>배치 전용 시스템 분리</b>
 											<ul>
 												<li>그룹웨어에 포함된 배치를 <strong>전용 시스템으로 분리</strong></li>
-												<li>배치 장애의 서비스 전파 차단</li>
+												<li>배치 장애가 서비스로 번지지 않게 분리</li>
 											</ul>
 										</div>
 										<div class="detail-item">

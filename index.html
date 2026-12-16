@@ -596,7 +596,7 @@ section.block { padding-top: 96px !important; }
 .jobF .list > div { align-items: start !important; }
 .jobF .list dd span { display: block; position: relative; padding-left: 14px; }
 .jobF .list dd span + span { margin-top: 3px; }
-.jobF .list dd span::before { content: ""; position: absolute; left: 0; top: .78em; width: 5px; height: 1.5px; background: #9aa1b0; }
+.jobF .list dd span::before { content: ""; position: absolute; left: 2px; top: .7em; width: 4px; height: 4px; border-radius: 50%; background: #8b93a5; }
 .jobF .list dd b { font-weight: 700; color: var(--text); white-space: nowrap; }
 
 /* 자세히 보기 패널 */
@@ -654,7 +654,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 .dr-body .detail-item > :not(b) { grid-column: 2; color: #3c414c; }
 .dr-body .detail-item ul { list-style: none; display: grid; gap: 8px; }
 .dr-body .detail-item li { position: relative; padding-left: 16px; }
-.dr-body .detail-item li::before { content: ""; position: absolute; left: 0; top: .78em; width: 5px; height: 1.5px; background: #9aa1b0; }
+.dr-body .detail-item li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 4px; height: 4px; border-radius: 50%; background: #8b93a5; }
 .dr-body .stack-group { padding: 14px 0; }
 .dr-body .stack-label { color: var(--sub); }
 .dr-body .chip + .chip::before { content: ", "; }
@@ -1321,23 +1321,42 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="panel-label">주요 설계</div>
 										<div class="detail-item">
 											<b>본인 확인과 권한 판단</b>
-											<p>사내 MCP 게이트웨이 토큰이나 M365 로그인으로 사용자를 확인하고 <strong>AI가 넣은 값으로는 사용자를 정하지 않음</strong>. 권한 판단은 그룹웨어에 추가한 조회 전용 REST API(API Key 인증)가 하도록 구성, 본인 열람 가능 문서만 조회</p>
+											<ul>
+												<li>사내 MCP 게이트웨이 토큰이나 M365 로그인으로 사용자 확인</li>
+												<li><strong>AI가 넣은 값으로는 사용자를 정하지 않음</strong></li>
+												<li>권한 판단은 그룹웨어에 추가한 조회 전용 REST API(API Key 인증)가 담당</li>
+												<li>본인 열람 가능 문서만 조회</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>조회 전용</b>
-											<p>조회 전용으로 구성하여 결재 승인, 문서 등록 등 <strong>변경 작업 차단</strong>, 조회수와 열람 기록 미반영</p>
+											<ul>
+												<li>결재 승인, 문서 등록 등 <strong>변경 작업 차단</strong></li>
+												<li>조회수와 열람 기록 미반영</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>첨부파일 내용과 이미지 읽기</b>
-											<p>첨부파일(pptx, xlsx, docx, pdf, hwp 등) 내용 추출 구현, 캡처 화면이나 스캔 문서처럼 글자로 읽히지 않는 내용은 이미지로 전달. 압축 폭탄 차단과 동시 처리 제한으로 서버 메모리 보호</p>
+											<ul>
+												<li>첨부파일(pptx, xlsx, docx, pdf, hwp 등) 내용 추출 구현</li>
+												<li>캡처 화면이나 스캔 문서처럼 글자로 읽히지 않는 내용은 이미지로 전달</li>
+												<li>압축 폭탄 차단과 동시 처리 제한으로 서버 메모리 보호</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>호출 기록과 개인정보 보호</b>
-											<p>호출 기록에는 누가, 어떤 도구를, 언제 불렀는지와 성공 여부만 남기고 <strong>질문과 문서 내용은 제외</strong>, 관리 대시보드에서 응답 속도와 실패 확인</p>
+											<ul>
+												<li>호출 기록에는 누가, 어떤 도구를, 언제 불렀는지와 성공 여부만 남김</li>
+												<li><strong>질문과 문서 내용은 제외</strong></li>
+												<li>관리 대시보드에서 응답 속도와 실패 확인</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>사용자 피드백 수집</b>
-											<p>답하지 못하면 개발팀에 남길지 한 번 묻고, 사용자가 확인한 틀린 답, 빠진 문서, 오류를 관리자만 보는 화면에 모음</p>
+											<ul>
+												<li>답하지 못하면 개발팀에 남길지 한 번 물음</li>
+												<li>사용자가 확인한 틀린 답, 빠진 문서, 오류를 관리자만 보는 화면에 모음</li>
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -1384,15 +1403,24 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="panel-label">기술 상세</div>
 										<div class="detail-item">
 											<b>Lock 실시간 감시</b>
-											<p>Lock 유발 세션, 쿼리, 대기 시간을 <strong>5초 주기</strong>로 조회, 현재 상태만 조회하여 <strong>DB 부하 최소화</strong></p>
+											<ul>
+												<li>Lock 유발 세션, 쿼리, 대기 시간을 <strong>5초 주기</strong>로 조회</li>
+												<li>현재 상태만 조회하여 <strong>DB 부하 최소화</strong></li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>화면 내 세션 종료</b>
-											<p>Lock 유발 세션 화면 내 종료 기능 구현, <strong>종료 전 실행 쿼리와 영향도 확인</strong> 후 종료</p>
+											<ul>
+												<li>Lock 유발 세션 화면 내 종료 기능 구현</li>
+												<li><strong>종료 전 실행 쿼리와 영향도 확인</strong> 후 종료</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>문자 알림</b>
-											<p>Lock 30초 이상 지속 시 담당자에게 문자 발송, <strong>문자 확인 → 휴대폰 접속 → 세션 종료</strong>까지 휴대폰에서 처리</p>
+											<ul>
+												<li>Lock 30초 이상 지속 시 담당자에게 문자 발송</li>
+												<li><strong>문자 확인 → 휴대폰 접속 → 세션 종료</strong>까지 휴대폰에서 처리</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>보안</b>
@@ -1477,7 +1505,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										</div>
 										<div class="detail-item">
 											<b>동시 접수 시 번호 중복 대응</b>
-											<p>제보 번호 생성 중복 시 <strong>점진적 재시도(Backoff)</strong> 적용, 동시 접수 시에도 정상 처리</p>
+											<ul>
+												<li>제보 번호 생성 중복 시 <strong>점진적 재시도(Backoff)</strong> 적용</li>
+												<li>동시 접수 시에도 정상 처리</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>대용량 파일 다운로드</b>
@@ -1485,7 +1516,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										</div>
 										<div class="detail-item">
 											<b>문자 인증 보안</b>
-											<p>문자 인증에 <strong>Rate Limit</strong>와 기기 추적 적용으로 부정 접근 차단, 관리자 실시간 알림</p>
+											<ul>
+												<li>문자 인증에 <strong>Rate Limit</strong>와 기기 추적 적용으로 부정 접근 차단</li>
+												<li>관리자 실시간 알림</li>
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -1523,7 +1557,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										</div>
 										<div class="detail-item">
 											<b>결과</b>
-											<p>새 로그인 방식 추가 시 <strong>변환 로직만 추가</strong>, 모든 요청을 표준 JWT 하나로 <strong>권한 검증</strong></p>
+											<ul>
+												<li>새 로그인 방식 추가 시 <strong>변환 로직만 추가</strong></li>
+												<li>모든 요청을 표준 JWT 하나로 <strong>권한 검증</strong></li>
+											</ul>
 										</div>
 									</div>
 									<div class="panel">
@@ -1614,7 +1651,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="panel-label">주요 설계</div>
 										<div class="detail-item">
 											<b>배치 전용 시스템 분리</b>
-											<p>그룹웨어에 포함된 배치를 <strong>전용 시스템으로 분리</strong>, 배치 장애의 서비스 전파 차단</p>
+											<ul>
+												<li>그룹웨어에 포함된 배치를 <strong>전용 시스템으로 분리</strong></li>
+												<li>배치 장애의 서비스 전파 차단</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>별도 배포</b>
@@ -1622,7 +1662,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										</div>
 										<div class="detail-item">
 											<b>인사 연동 Java 전환</b>
-											<p>DB 프로시저 기반 인사 연동을 <strong>Java로 전환</strong>, 오래된 런타임도 최신 버전으로 전환</p>
+											<ul>
+												<li>DB 프로시저 기반 인사 연동을 <strong>Java로 전환</strong></li>
+												<li>오래된 런타임도 최신 버전으로 전환</li>
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -1673,15 +1716,25 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="panel-label">기술 상세</div>
 										<div class="detail-item">
 											<b>원인 분석</b>
-											<p>담당자 인터뷰로 단계별 처리 시간 분석, <strong>입사 당일 인사 데이터 수신</strong>이 원인임을 확인</p>
+											<ul>
+												<li>담당자 인터뷰로 단계별 처리 시간 분석</li>
+												<li><strong>입사 당일 인사 데이터 수신</strong>이 원인임을 확인</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>SAP 사전 수신</b>
-											<p>SAP 담당자와 연계 항목, 전송 시점, 예외 기준 협의 후 <strong>입사 예정자 데이터 사전 수신</strong></p>
+											<ul>
+												<li>SAP 담당자와 연계 항목, 전송 시점, 예외 기준 협의</li>
+												<li><strong>입사 예정자 데이터 사전 수신</strong></li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>자동 생성 및 알림</b>
-											<p>계정 자동 생성, 관련 부서 메일과 Teams 자동 알림, 입력값 검증 추가</p>
+											<ul>
+												<li>계정 자동 생성</li>
+												<li>관련 부서 메일과 Teams 자동 알림</li>
+												<li>입력값 검증 추가</li>
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -1735,19 +1788,31 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="panel-label">기술 상세</div>
 										<div class="detail-item">
 											<b>Lambda 배포 구성</b>
-											<p>Serverless Framework로 <strong>배포 구성 코드화</strong>, 인프라팀이 구성한 <strong>Private Subnet</strong>에 Lambda 배치하여 외부 노출 없이 내부 자원 접근</p>
+											<ul>
+												<li>Serverless Framework로 <strong>배포 구성 코드화</strong></li>
+												<li>인프라팀이 구성한 <strong>Private Subnet</strong>에 Lambda 배치하여 외부 노출 없이 내부 자원 접근</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>비밀번호 암호화</b>
-											<p>단방향 해시에 <strong>Salt와 Key Stretching</strong> 적용, 유출 시에도 원래 비밀번호 확인 불가</p>
+											<ul>
+												<li>단방향 해시에 <strong>Salt와 Key Stretching</strong> 적용</li>
+												<li>유출 시에도 원래 비밀번호 확인 불가</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>보안 정책 공통 API</b>
-											<p>계정 잠금, 비밀번호 변경 주기 등 보안 정책을 <strong>공통 API로 제공</strong>, 타 시스템 적용 가이드 배포</p>
+											<ul>
+												<li>계정 잠금, 비밀번호 변경 주기 등 보안 정책을 <strong>공통 API로 제공</strong></li>
+												<li>타 시스템 적용 가이드 배포</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>계정 자동 관리</b>
-											<p>인사 시스템 연동으로 입사자 계정 자동 생성, 퇴사자 권한 즉시 회수</p>
+											<ul>
+												<li>인사 시스템 연동으로 입사자 계정 자동 생성</li>
+												<li>퇴사자 권한 즉시 회수</li>
+											</ul>
 										</div>
 									</div>
 								</div>
@@ -1804,15 +1869,24 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="panel-label">운영 대응</div>
 										<div class="detail-item">
 											<b>요구사항 정리</b>
-											<p>현업 요청을 기능으로 정의하여 개발, <strong>연 400건 이상</strong> 처리</p>
+											<ul>
+												<li>현업 요청을 기능으로 정의하여 개발</li>
+												<li><strong>연 400건 이상</strong> 처리</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>성능 개선, 장애 대응</b>
-											<p>실행 계획 분석으로 쿼리 튜닝, 인덱스 설계, MSSQL Lock 및 지연 원인 분석 (→ 성능 개선 사례)</p>
+											<ul>
+												<li>실행 계획 분석으로 쿼리 튜닝, 인덱스 설계</li>
+												<li>MSSQL Lock 및 지연 원인 분석 (→ 성능 개선 사례)</li>
+											</ul>
 										</div>
 										<div class="detail-item">
 											<b>IT 감사 대응, 운영 자동화</b>
-											<p>권한, 증적 자료 요청 대응, 반복 요청은 관리자 화면과 스케줄링으로 전환</p>
+											<ul>
+												<li>권한, 증적 자료 요청 대응</li>
+												<li>반복 요청은 관리자 화면과 스케줄링으로 전환</li>
+											</ul>
 										</div>
 									</div>
 								</div>

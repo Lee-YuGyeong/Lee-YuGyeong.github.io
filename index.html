@@ -797,6 +797,17 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
   .feature[data-open]:hover .more { color: var(--blue); border-color: var(--blue); }
   .feature[data-open]:hover .more .arr { transform: translateX(4px); }
 }
+
+/* 상세 패널 머리: 성과를 오른쪽 위가 아니라 제목 바로 아래 한 줄로 (페이지 프로젝트 칸과 같은 모양) */
+.dr-hero { grid-template-columns: 1fr !important; gap: 0 !important; }
+.dr-key { max-width: none; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.dr-key b { font-size: 30px !important; }
+.dr-key span { margin-top: 0 !important; }
+.dr-hero .dr-role { margin-top: 28px; }
+/* 상세 패널 성과: 제목 아래 작은 한 줄 */
+.dr-key { margin-top: 12px !important; gap: 10px !important; }
+.dr-key b { font-size: 20px !important; letter-spacing: -.02em; }
+.dr-key span { font-size: var(--fs-small); }
 </style></head>
 <body>
 

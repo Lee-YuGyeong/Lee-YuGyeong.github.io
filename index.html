@@ -755,6 +755,21 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
   .lb p { width: calc(100vw - 32px); margin-left: 0; margin-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .drawer, .dr-back, body.dr-open .drawer, .dr-next i { transition: none; } }
+
+/* 프로젝트 글 칸: 작은 번호와 날짜, 제목, 성과 한 줄, 소개, 기술 (선 없이 여백으로 구분) */
+.kc-idx { font-size: var(--fs-small); color: var(--sub); margin: 0 0 12px; }
+.kc-idx b { color: var(--blue); font-weight: 800; margin-right: 12px; }
+.feature h3 { margin-top: 0; }
+.kc-res { margin: 22px 0 0; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.kc-res strong { font-size: 36px; font-weight: 800; color: var(--blue); letter-spacing: -.03em; line-height: 1; }
+.kc-res span { font-size: var(--fs-small); color: var(--sub); }
+.feature .desc { margin-top: 18px !important; font-size: var(--fs-body); }
+.feature .stack { margin-top: 14px !important; }
+@media (max-width: 900px) {
+  .feature .kc-idx { order: 1; }
+  .feature .kc-res { order: 3; }
+  .kc-res strong { font-size: 30px; }
+}
 </style></head>
 <body>
 
@@ -843,12 +858,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
       <article class="feature">
         <div class="shot"><img src="images/screenshots/itsm-dashboard.png" alt="ITSM 대시보드"></div>
         <div>
-          <span class="ghost-no" aria-hidden="true">01</span><p class="idx">2026.04 – 진행 중</p>
+          <p class="kc-idx"><b>01</b>2026.04 – 진행 중</p>
           <h3>차세대 ITSM 구축 및<br>AI 기능 도입</h3>
-          <p class="big">약 90%</p>
-          <p class="big-cap">AI 담당 모듈 추천 정확도</p>
+          <p class="kc-res"><strong>약 90%</strong><span>AI 담당 모듈 추천 정확도</span></p>
           <p class="desc">형상관리, 개발 서버 없이 운영되던 IT서비스를 재구축. AI가 과거 티켓을 바탕으로 해결 방법을 제시하고, 담당 모듈과 유사 티켓을 추천.</p>
-          <p class="note">2027년 초 오픈 예정</p>
           <p class="stack">Java 21, Spring Boot 4, Nuxt 3, PostgreSQL, AWS Bedrock</p>
           <a class="more" href="#" data-d="0">자세히 보기 <span class="arr">→</span></a>
         </div>
@@ -865,12 +878,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
           <div class="mcp-node"><b>그룹웨어 DB</b><span>결재 문서<br>사내 문서<br>첨부파일</span><em>MSSQL</em></div>
         </div>
         <div>
-          <span class="ghost-no" aria-hidden="true">02</span><p class="idx">2026.12</p>
+          <p class="kc-idx"><b>02</b>2026.12</p>
           <h3>그룹웨어 조회<br>MCP 서버 개발</h3>
-          <p class="big">조회 전용</p>
-          <p class="big-cap">본인이 볼 수 있는 문서만, 변경 작업은 차단</p>
+          <p class="kc-res"><strong>조회 전용</strong><span>본인이 볼 수 있는 문서만, 변경 작업은 차단</span></p>
           <p class="desc">AI 대화에서 결재 문서와 사내 문서를 바로 조회하는 MCP 서버.</p>
-          <p class="note">단독 설계와 개발, 2주 만에 운영 배포</p>
           <p class="stack">Java, Spring Boot, Spring AI, MSSQL</p>
           <a class="more" href="#" data-d="1">자세히 보기 <span class="arr">→</span></a>
         </div>
@@ -879,12 +890,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
       <article class="feature">
         <div class="shot"><img src="images/screenshots/argus-dashboard.png" alt="Argus 대시보드"></div>
         <div>
-          <span class="ghost-no" aria-hidden="true">03</span><p class="idx">2026.01 – 2026.04</p>
+          <p class="kc-idx"><b>03</b>2026.01 – 2026.04</p>
           <h3>DB 모니터링<br>자체 구축 'Argus'</h3>
-          <p class="big">480만 원</p>
-          <p class="big-cap">연간 상용 APM 구독료 절감</p>
+          <p class="kc-res"><strong>480만 원</strong><span>연간 상용 APM 구독료 절감</span></p>
           <p class="desc">상용 APM에서 실제로 쓰던 Lock 확인 기능만 직접 개발하고 구독 해지.</p>
-          <p class="note">근무 시간 외에도 휴대폰으로 장애 확인과 조치</p>
           <p class="stack">Java 21, Spring Boot 4, Spring Data JPA, MSSQL</p>
           <a class="more" href="#" data-d="2">자세히 보기 <span class="arr">→</span></a>
         </div>
@@ -893,12 +902,10 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
       <article class="feature">
         <div class="shot"><img src="images/screenshots/dwsite-home.jpg" alt="동화그룹 홈페이지"></div>
         <div>
-          <span class="ghost-no" aria-hidden="true">04</span><p class="idx">2025.07 – 2026.01</p>
+          <p class="kc-idx"><b>04</b>2025.07 – 2026.01</p>
           <h3>대외 사이트<br>Spring Boot 전환</h3>
-          <p class="big">약 1억 원</p>
-          <p class="big-cap">외주 견적 규모 개발 내재화</p>
+          <p class="kc-res"><strong>약 1억 원</strong><span>외주 견적 규모 개발 내재화</span></p>
           <p class="desc">동화그룹 홈페이지, 컬처빌리지, 동화일렉트로라이트의 ASP 사이트를 Spring Boot로 전환.</p>
-          <p class="note">3개 중 2개 오픈, 1개 오픈 예정</p>
           <p class="stack">Java 21, Spring Boot 3.5, Azure AD, MySQL</p>
           <a class="more" href="#" data-d="3">자세히 보기 <span class="arr">→</span></a>
         </div>

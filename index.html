@@ -810,6 +810,8 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 .dr-key span { font-size: var(--fs-small); }
 /* 상세 패널 소제목 아래 선 조금 두껍게 */
 .dr-sec > h4 { border-bottom-width: 2px; }
+.dr-body .dshot.chat img { aspect-ratio: auto; object-fit: contain; }
+.dr-body .pair:has(.chat) { align-items: start; }
 </style></head>
 <body>
 
@@ -1419,6 +1421,14 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 												<p>여러 화면을 오가며 찾던 결재 문서와 사내 문서를 AI 대화에서 바로 조회</p>
 											</div>
 										</div>
+									</div>
+									<div class="panel" data-nav="대화 예시">
+										<div class="panel-label">대화 예시</div>
+										<div class="dshots">
+											<figure class="dshot chat"><img src="images/screenshots/mcp-chat-approval.png" alt="AI 대화에서 이번 주 올린 결재 문서를 조회한 화면" loading="lazy"><figcaption>결재 문서 조회: 이번 주 올린 문서를 찾아 상태까지 정리</figcaption></figure>
+											<figure class="dshot chat"><img src="images/screenshots/mcp-chat-menu.png" alt="AI 대화에서 이번 주 사내 식당 메뉴를 조회한 화면" loading="lazy"><figcaption>사내 식당 메뉴: 이번 주 점심 메뉴를 요일별로 정리</figcaption></figure>
+										</div>
+										<p class="shots-note">* 문서 제목, 문서번호, 근무지는 가렸습니다.</p>
 									</div>
 									<div class="panel">
 										<div class="panel-label">기술 스택</div>
@@ -2049,7 +2059,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
     var ts=all(c,'.ts');if(ts.length){var s=section('트러블슈팅');ts.forEach(function(x){s.appendChild(trouble(x));});}
     pick('.dshots').forEach(function(p){
       var box=p.querySelector('.dshots'),s;
-      if(box.querySelectorAll('.dshot').length<3){s=section(label(p),'프로세스');box.className='pair';move(p,s);return;}
+      if(box.querySelectorAll('.dshot').length<3){s=section(label(p),p.dataset.nav||'프로세스');box.className='pair';move(p,s);return;}
       s=section(label(p),'화면');gal=gallery(box);s.appendChild(gal.node);var n=p.querySelector('.shots-note');if(n)s.appendChild(n);
     });
     all(db,'.dshot').forEach(function(f){var x=cap(f),fc=f.querySelector('figcaption');if(!x[1])return;fc.innerHTML='<b></b><span></span>';fc.firstChild.textContent=x[0];fc.lastChild.textContent=x[1];f.dataset.cap=x.join(': ');});

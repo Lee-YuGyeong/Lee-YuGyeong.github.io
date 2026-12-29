@@ -1388,7 +1388,6 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 											<ul>
 												<li>제목이 기억나지 않아도 <strong>본문에 적힌 말로</strong> 결재 문서 검색</li>
 												<li>본문 전체 대신 본인 문서만 먼저 추린 뒤 최근 문서부터 나눠 확인, 운영 DB 부하 제한</li>
-												<li>조회 쿼리를 나눠 <strong>11.1초에서 3.6초로 단축</strong> (문서가 가장 많은 사용자 기준)</li>
 												<li>확인한 범위를 답변에 함께 안내하고, 남은 문서는 이어서 검색</li>
 											</ul>
 										</div>
@@ -1454,6 +1453,43 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 											</div>
 										</div>
 									</div>
+								</div>
+							</div>
+
+							<div class="ts">
+								<div class="panel-label">트러블슈팅</div>
+								<p class="ts-subject">결재 본문 검색 쿼리 지연</p>
+								<div class="ts-grid">
+									<div class="ts-problem">
+										<div class="ts-label">문제</div>
+										<p class="ddesc">최근 1,000건만 확인하도록 제한했는데도 조회에 <strong>11.1초</strong> 소요</p>
+										<div class="cause">
+											<b>원인 분석</b>
+											건수 제한을 한 쿼리에 넣자 DB가 문서를 날짜순으로 읽는 실행 계획 선택<br>→ 문서마다 결재선을 하나씩 확인하여 읽기량 급증
+										</div>
+									</div>
+									<div class="ts-solution">
+										<div class="ts-label">해결</div>
+										<div class="ts-step">
+											<span class="n">1</span>
+											<div>
+												<b>본인 문서 먼저 추리기</b>
+												<p>조회 대상 문서를 <strong>임시 테이블</strong>에 먼저 저장</p>
+											</div>
+										</div>
+										<div class="ts-step">
+											<span class="n">2</span>
+											<div>
+												<b>최근 문서만 본문 확인</b>
+												<p>추린 문서 중 최근 문서만 본문 검색</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="ts-outcome">
+									<span class="label">결과</span>
+									<span class="dbig">11.1초 → 3.6초</span>
+									<span class="dnote">문서가 가장 많은 사용자의 최근 1,000건 기준</span>
 								</div>
 							</div>
 						</div></template>

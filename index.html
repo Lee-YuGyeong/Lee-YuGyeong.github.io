@@ -1384,11 +1384,17 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 											</ul>
 										</div>
 										<div class="detail-item">
-											<b>결재 본문 검색</b>
+											<b>결재 문서 검색</b>
 											<ul>
-												<li>제목이 기억나지 않아도 <strong>본문에 적힌 말로</strong> 결재 문서 검색</li>
+												<li>제목이 기억나지 않아도 <strong>본문에 적힌 말이나 양식 이름으로</strong> 검색</li>
 												<li>본문 전체 대신 본인 문서만 먼저 추린 뒤 최근 문서부터 나눠 확인, 운영 DB 부하 제한</li>
-												<li>확인한 범위를 답변에 함께 안내하고, 남은 문서는 이어서 검색</li>
+											</ul>
+										</div>
+										<div class="detail-item">
+											<b>AI가 헤매지 않는 도구 설명</b>
+											<ul>
+												<li>결재 문서인지 사내 문서인지 정할 수 없으면 <strong>조회 전에 먼저 묻도록</strong> 안내</li>
+												<li>검색 결과가 없으면 비슷한 말로 다시 찾도록 안내 (예: 휴가 → 연차)</li>
 											</ul>
 										</div>
 										<div class="detail-item">
@@ -1405,13 +1411,6 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 												<li>호출 기록에는 누가, 어떤 도구를, 언제 불렀는지와 성공 여부만 남김</li>
 												<li><strong>질문과 문서 내용은 제외</strong></li>
 												<li>관리 대시보드에서 응답 속도와 실패 확인</li>
-											</ul>
-										</div>
-										<div class="detail-item">
-											<b>사용자 피드백 수집</b>
-											<ul>
-												<li>답하지 못하면 관리자에게 피드백을 보낼지 한 번 물음</li>
-												<li>사용자가 확인한 틀린 답, 빠진 문서, 오류를 관리자만 보는 화면에 모음</li>
 											</ul>
 										</div>
 									</div>

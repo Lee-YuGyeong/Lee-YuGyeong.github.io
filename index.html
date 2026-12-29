@@ -1274,7 +1274,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 									</figure>
 									<figure class="dshot">
 										<img src="images/screenshots/itsm-system-owners.png" alt="ITSM 모듈담당자 안내 화면" loading="lazy">
-										<figcaption>모듈담당자: 사용자용 담당자 조회 (시스템 19개, 모듈 58개)</figcaption>
+										<figcaption>모듈담당자: 사용자용 담당자 조회</figcaption>
 									</figure>
 									<figure class="dshot">
 										<img src="images/screenshots/itsm-software.png" alt="ITSM 소프트웨어 다운로드 화면" loading="lazy">
@@ -1363,7 +1363,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할</div>
-										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서, 첨부파일 내용과 이미지, 사내 식당 메뉴</div>
+										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서, 결재선과 의견, 결재 건수, 사내 문서, 첨부파일 내용과 이미지, 사내 식당 메뉴</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">주요 설계</div>
@@ -1387,8 +1387,8 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 											<b>결재 본문 검색</b>
 											<ul>
 												<li>제목이 기억나지 않아도 <strong>본문에 적힌 말로</strong> 결재 문서 검색</li>
-												<li>본문 전체 대신 본인 문서만 먼저 추린 뒤 최근 문서부터 최대 300건씩 확인, 운영 DB 부하 제한</li>
-												<li>조회를 두 단계로 나눠 <strong>11.1초에서 3.6초로 단축</strong> (완료 문서가 가장 많은 사용자, 최근 1,000건 측정)</li>
+												<li>본문 전체 대신 본인 문서만 먼저 추린 뒤 최근 문서부터 나눠 확인, 운영 DB 부하 제한</li>
+												<li>조회 쿼리를 나눠 <strong>11.1초에서 3.6초로 단축</strong> (문서가 가장 많은 사용자 기준)</li>
 												<li>확인한 범위를 답변에 함께 안내하고, 남은 문서는 이어서 검색</li>
 											</ul>
 										</div>

@@ -913,7 +913,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
         <div class="shot mcp" role="img" aria-label="MCP 서버 구성도: AI 대화에서 MCP 서버, 그룹웨어 API, 그룹웨어 DB 순서로 조회">
           <div class="mcp-node"><b>AI 대화</b><span>사용자 질문<br>조회 도구 호출</span></div>
           <div class="mcp-link"><i></i></div>
-          <div class="mcp-node core"><b>MCP 서버</b><span>로그인 사용자 확인<br>결재, 문서 조회<br>첨부파일 내용, 이미지</span><em>Spring Boot<span class="br"><br></span><span class="sp"> </span>Spring AI</em></div>
+          <div class="mcp-node core"><b>MCP 서버</b><span>로그인 사용자 확인<br>결재, 문서 검색<br>첨부파일 내용, 이미지</span><em>Spring Boot<span class="br"><br></span><span class="sp"> </span>Spring AI</em></div>
           <div class="mcp-link"><i></i></div>
           <div class="mcp-node"><b>그룹웨어 API</b><span>조회 전용 REST<br>API Key 인증<br>본인 열람 문서만</span></div>
           <div class="mcp-link"><i></i></div>
@@ -1363,7 +1363,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 								<div>
 									<div class="panel">
 										<div class="panel-label">역할</div>
-										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서, 첨부파일 내용과 이미지</div>
+										<div class="role-box">단독 설계 및 개발, 약 2주 만에 운영 배포. 조회 대상: 결재 문서(12개 문서함), 결재선과 의견, 결재 건수, 사내 문서, 첨부파일 내용과 이미지, 사내 식당 메뉴</div>
 									</div>
 									<div class="panel">
 										<div class="panel-label">주요 설계</div>
@@ -1381,6 +1381,15 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 											<ul>
 												<li>결재 승인, 문서 등록 등 <strong>변경 작업 차단</strong></li>
 												<li>조회수와 열람 기록 미반영</li>
+											</ul>
+										</div>
+										<div class="detail-item">
+											<b>결재 본문 검색</b>
+											<ul>
+												<li>제목이 기억나지 않아도 <strong>본문에 적힌 말로</strong> 결재 문서 검색</li>
+												<li>본문 전체 대신 본인 문서만 먼저 추린 뒤 최근 문서부터 최대 300건씩 확인, 운영 DB 부하 제한</li>
+												<li>조회를 두 단계로 나눠 <strong>11.1초에서 3.6초로 단축</strong> (완료 문서가 가장 많은 사용자, 최근 1,000건 측정)</li>
+												<li>확인한 범위를 답변에 함께 안내하고, 남은 문서는 이어서 검색</li>
 											</ul>
 										</div>
 										<div class="detail-item">
@@ -1402,7 +1411,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<div class="detail-item">
 											<b>사용자 피드백 수집</b>
 											<ul>
-												<li>답하지 못하면 개발팀에 남길지 한 번 물음</li>
+												<li>답하지 못하면 관리자에게 피드백을 보낼지 한 번 물음</li>
 												<li>사용자가 확인한 틀린 답, 빠진 문서, 오류를 관리자만 보는 화면에 모음</li>
 											</ul>
 										</div>

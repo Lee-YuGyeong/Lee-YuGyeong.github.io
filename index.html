@@ -1465,7 +1465,7 @@ body.dr-open .drawer { transform: none; visibility: visible; transition: transfo
 										<p class="ddesc">최근 1,000건만 확인하도록 제한했는데도 조회에 <strong>11.1초</strong> 소요</p>
 										<div class="cause">
 											<b>원인 분석</b>
-											건수 제한을 한 쿼리에 넣자 DB가 문서를 날짜순으로 읽는 실행 계획 선택<br>→ 문서마다 결재선을 하나씩 확인하여 읽기량 급증
+											DB가 <strong>전체 문서를 최신순으로 읽으며</strong> 본인 문서인지 하나씩 확인<br>→ 다른 사람 문서까지 확인하느라 읽기량 급증
 										</div>
 									</div>
 									<div class="ts-solution">
